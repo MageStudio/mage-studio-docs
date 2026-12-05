@@ -2,18 +2,23 @@
 
 Once you have a successful build, you can deploy it to the cloud to make your game playable via a public URL.
 
-## Publishing
+## Sharing
 
-Click the **Publish** button in the top toolbar to open the deployment modal. From here you can create a new deployment or update an existing one.
+Click the **Share** button in the top toolbar to open the **Share your game** modal. It has two tabs:
+
+- **Play online** — deploy your game to a public URL, or update an existing deployment. This page covers this tab.
+- **Download** — save your game as a .zip you can host yourself. See [Downloading your game](/editor/build-and-deploy/downloading).
+
+The modal remembers the last tab you used for each project.
 
 ### Creating a New Deployment
 
-When publishing for the first time:
+When deploying for the first time, on the **Play online** tab:
 
-1. Click **Publish** in the top toolbar
+1. Click **Share** in the top toolbar
 2. Select the **build** you want to deploy from the build selector
 3. Choose a **start level** — the level that loads first when a player opens your game
-4. Click **Deploy**
+4. Click **Publish**
 
 Your game will be available at a URL in the format:
 
@@ -25,8 +30,8 @@ https://{deployment-name}.play.mage.studio
 
 To update a deployed game with a new build:
 
-1. Click **Publish** in the top toolbar
-2. The modal shows your current deployment with its URL and status
+1. Click **Share** in the top toolbar
+2. The **Play online** tab shows your current deployment with its URL and status
 3. Select a new **build** from the build selector
 4. Optionally change the **start level**
 5. Click **Update**
@@ -44,7 +49,7 @@ You can toggle the status to take a deployment offline without deleting it.
 
 ## Deployment URL
 
-The deployment URL is displayed in the publish modal with a copy button for convenience. You can also click the external link button next to the Publish button to open the deployed game in a new tab.
+The deployment URL is displayed in the Share modal with a copy button for convenience. You can also click the external link button next to the **Share** button to open the deployed game in a new tab.
 
 ## How Deployments Work
 
