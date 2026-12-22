@@ -17,6 +17,8 @@ There is no application code and no test suite.
 - Lint: none. There is no lint script.
 - Verification is a clean `yarn build` plus reading your diff. CI runs the same install and build
   (`.github/workflows/build.yml`).
+- Analytics: `VITE_POSTHOG_KEY` is a public key read at build time. Without it the site has no
+  analytics and no consent banner, so set it when building to see them. Never commit its value.
 
 ## Rules
 
@@ -48,7 +50,8 @@ There is no application code and no test suite.
   (`text-scripts.md`). Follow the neighbouring files in the same folder.
 - Site title, nav, sidebar, search (local provider) and head tags are all set in
   `docs/.vitepress/config.mts`. The theme extends the default VitePress theme
-  (`docs/.vitepress/theme/index.ts`) with `custom.css`.
+  (`docs/.vitepress/theme/index.ts`) with `custom.css`, a consent banner and analytics
+  (see `ARCHITECTURE.md`).
 - Static assets: `docs/public/` is served from the site root (icons, manifest, `img/editor/` screenshots);
   `docs/img/` and `docs/fonts/` hold images and fonts.
 - The config file uses TypeScript, double quotes and trailing commas.
