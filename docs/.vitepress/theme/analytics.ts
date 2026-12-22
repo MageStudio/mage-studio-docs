@@ -90,6 +90,9 @@ const loadGoogleAnalytics = () => {
   gtag("js", new Date());
   gtag("config", GA_ID);
 
+  // A Reject earlier on this page turned GA4 off.
+  page[`ga-disable-${GA_ID}`] = false;
+
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -119,6 +122,8 @@ export const consent = {
 };
 
 export const openChoices = (from: HTMLElement) => {
+  // The choice may have changed on another Mage Studio site since this page loaded.
+  if (client) status.value = client.get_explicit_consent_status();
   opener = from;
   open.value = true;
   reopened.value += 1;
