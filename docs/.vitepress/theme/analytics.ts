@@ -12,11 +12,17 @@ const ENCODED_SECRET = new RegExp(
   `((?:%3F|%26|%23)(?:${SECRET_PARAMS})%3D)(?:(?!%26|%23)[^&#\\s"'])*`,
   "gi",
 );
+// A published game's host is named after its project, and reaches us as a referrer.
+// Percent escapes before the name, as in an encoded redirect target, are kept.
+const PLAY_HOST = /((?:%[0-9a-f]{2})*)[a-z0-9-]+\.play\.mage\.studio/gi;
 
-// Empties the secret values in every string, however deeply it is nested.
+// Empties the secret values and published game names in every string, however deeply it is nested.
 const scrubUrls = <T>(value: T): T => {
   if (typeof value === "string") {
-    return value.replace(PLAIN_SECRET, "$1").replace(ENCODED_SECRET, "$1") as T;
+    return value
+      .replace(PLAIN_SECRET, "$1")
+      .replace(ENCODED_SECRET, "$1")
+      .replace(PLAY_HOST, "$1play.mage.studio") as T;
   }
   if (Array.isArray(value)) return value.map(scrubUrls) as T;
   // Plain objects only: an event also carries a Date, which must stay a Date.
