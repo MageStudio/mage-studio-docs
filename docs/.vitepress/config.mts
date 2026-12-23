@@ -222,7 +222,7 @@ gtag('config', 'G-434GQWY0J2');`,
       { text: "FAQ", link: "/faq" },
       { text: "GitHub", link: "https://github.com/MageStudio/Mage" },
       { text: "mage.studio", link: "https://mage.studio" },
-      { text: "Open editor", link: "https://mage.studio" },
+      { text: "Open editor", link: "https://editor.mage.studio" },
     ],
 
     sidebar: {

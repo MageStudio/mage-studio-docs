@@ -9,7 +9,7 @@ logic is site configuration and a light theme extension.
 ## Code map
 
 - `docs/.vitepress/config.mts`: the single site config (title, `head` tags, nav, sidebar, search, footer). It also derives per-page metadata at build time: `transformPageData` fills a missing description from the page's first paragraph, `transformHead` adds canonical, Open Graph, Twitter and JSON-LD tags (`WebSite` on every page, `FAQPage` built from `docs/faq.md`), and the `vitepress-plugin-llms` plugin emits `llms.txt` and `llms-full.txt`. `cleanUrls`, `lastUpdated` and the sitemap (`https://docs.mage.studio`) are set here too.
-- `docs/.vitepress/theme/`: `index.ts` re-exports the default theme; `custom.css` holds style overrides.
+- `docs/.vitepress/theme/`: `index.ts` extends the default theme and fills its `not-found` slot; `custom.css` holds style overrides.
 - `docs/.vitepress/cache/`: Vite dependency cache. Generated; do not edit or commit changes.
 - `docs/index.md`: home page (hero and feature cards). `docs/faq.md`, `docs/404.md`: standalone pages.
 - `docs/engine/`: engine docs (`getting-started/`, `advanced/`, `utilities/`, `changelog.md`).
