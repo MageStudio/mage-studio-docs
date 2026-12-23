@@ -63,7 +63,7 @@ You can toggle the status to take a deployment offline without deleting it.
 
 ## Deployment URL
 
-The deployment URL is displayed in the **Share** dialog with a copy button for convenience. You can also click the external link button next to the Share button to open the deployed game in a new tab.
+The deployment URL is displayed in the **Share** dialog with a copy button for convenience. The dialog also shows a "Live at" link next to the URL that links to the deployed game.
 
 ## How Deployments Work
 
