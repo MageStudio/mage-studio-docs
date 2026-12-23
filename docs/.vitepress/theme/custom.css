@@ -31,14 +31,14 @@
   --accent-blue: #3b82f6;
   --accent-teal: #70a9a1;
 
-  --action-primary: #3b82f6;
-  --action-primary-hover: #2563eb;
+  --action-primary: #2563eb;
+  --action-primary-hover: #1d4ed8;
   --action-accent: #f59e0b;
   --action-accent-hover: #d97706;
 
   --text-primary: #e6edf6;
   --text-secondary: #b6c4d6;
-  --text-muted: #7f94ad;
+  --text-muted: #8a99ad;
 
   --border-subtle: #1E3248;
   --border-default: #2A425F;
@@ -155,11 +155,11 @@ html {
   content: "Alpha";
   font-family: "Poppins", system-ui, sans-serif;
   font-style: normal;
-  font-size: 9px;
-  padding: 1px 5px;
+  font-size: 12px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.15);
-  color: var(--action-primary);
+  color: #93b4f8;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;

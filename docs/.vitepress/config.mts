@@ -1,8 +1,181 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
+import llmstxt from "vitepress-plugin-llms";
+
+const SITE_URL = "https://docs.mage.studio";
+const SITE_NAME = "Mage Studio Docs";
+const SITE_DESCRIPTION =
+  "Mage Studio is a 3D game editor that runs in your browser.";
+const OG_IMAGE = "https://mage.studio/og-image.png";
+const MAX_DESCRIPTION = 160;
+
+const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** Turns a snippet of Markdown into plain text. */
+const toPlainText = (md: string): string =>
+  md
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const truncate = (text: string, max = MAX_DESCRIPTION): string => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length).replace(/[\s.,;:]+$/, "")}…`;
+};
+
+/** First prose paragraph of a Markdown file, as plain text ("" if none). */
+const firstParagraph = (content: string): string => {
+  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+  let inFence = false;
+  let inBlock = false;
+  let inTag = false;
+  let lines: string[] = [];
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (/^(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    if (inTag) {
+      if (/<\/(style|script)>/.test(line)) inTag = false;
+      continue;
+    }
+    if (/^<(style|script)\b/.test(line)) {
+      inTag = !/<\/(style|script)>/.test(line);
+      continue;
+    }
+    if (/^:::/.test(line)) {
+      inBlock = !inBlock && /^:::\s*\w/.test(line);
+      if (lines.length) break;
+      continue;
+    }
+    if (inBlock) continue;
+    if (!line) {
+      if (lines.length) break;
+      continue;
+    }
+    if (/^(#|<|\||>|[-*+]\s|\d+\.\s|-{3,}$)/.test(line)) {
+      if (lines.length) break;
+      continue;
+    }
+    lines.push(line);
+  }
+  return toPlainText(lines.join(" "));
+};
+
+const canonicalUrl = (relativePath: string): string => {
+  const path = relativePath
+    .replace(/(^|\/)index\.md$/, "$1")
+    .replace(/\.md$/, "");
+  return `${SITE_URL}/${path}`;
+};
+
+/** Question/answer pairs from docs/faq.md ("## Question" headings). */
+const readFaq = (): { question: string; answer: string }[] => {
+  const source = readFileSync(join(docsDir, "faq.md"), "utf-8");
+  return source
+    .split(/^## /m)
+    .slice(1)
+    .map((section) => {
+      const [heading, ...rest] = section.split(/\r?\n/);
+      return {
+        question: toPlainText(heading),
+        answer: toPlainText(rest.join("\n")),
+      };
+    })
+    .filter((qa) => qa.question && qa.answer);
+};
+
+const jsonLd = (data: unknown) => [
+  "script",
+  { type: "application/ld+json" },
+  JSON.stringify(data).replace(/</g, "\\u003c"),
+];
 
 export default defineConfig({
-  title: "Mage Documentation",
-  description: "Documentation for Mage Engine and Mage Studio",
+  title: SITE_NAME,
+  titleTemplate: ":title | Mage Studio Docs",
+  description: SITE_DESCRIPTION,
+  cleanUrls: true,
+  lastUpdated: true,
+
+  sitemap: {
+    hostname: SITE_URL,
+    transformItems: (items) => items.filter((item) => !/(^|\/)404$/.test(item.url)),
+  },
+
+  vite: {
+    plugins: [llmstxt({ domain: SITE_URL })],
+  },
+
+  transformPageData(pageData) {
+    pageData.frontmatter ??= {};
+    if (!pageData.frontmatter.description) {
+      const fromBody =
+        pageData.frontmatter.layout === "home"
+          ? ""
+          : firstParagraph(
+              readFileSync(join(docsDir, pageData.relativePath), "utf-8"),
+            );
+      pageData.frontmatter.description = fromBody
+        ? truncate(fromBody)
+        : SITE_DESCRIPTION;
+    }
+    pageData.description = pageData.frontmatter.description;
+    if (pageData.relativePath === "index.md" && !pageData.frontmatter.title) {
+      pageData.frontmatter.title = SITE_NAME;
+      pageData.title = SITE_NAME;
+      pageData.titleTemplate = false;
+    }
+  },
+
+  transformHead({ pageData, title, description }) {
+    const url = canonicalUrl(pageData.relativePath);
+    const pageTitle = pageData.relativePath === "index.md" ? SITE_NAME : title;
+    const tags: any[] = [
+      ["link", { rel: "canonical", href: url }],
+      ["meta", { property: "og:type", content: "website" }],
+      ["meta", { property: "og:site_name", content: SITE_NAME }],
+      ["meta", { property: "og:title", content: pageTitle }],
+      ["meta", { property: "og:description", content: description }],
+      ["meta", { property: "og:url", content: url }],
+      ["meta", { property: "og:image", content: OG_IMAGE }],
+      ["meta", { name: "twitter:card", content: "summary_large_image" }],
+      ["meta", { name: "twitter:title", content: pageTitle }],
+      ["meta", { name: "twitter:description", content: description }],
+      ["meta", { name: "twitter:image", content: OG_IMAGE }],
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        description: SITE_DESCRIPTION,
+      }),
+    ];
+    if (pageData.relativePath === "faq.md") {
+      tags.push(
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: readFaq().map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }),
+      );
+    }
+    return tags;
+  },
 
   head: [
     ["link", { rel: "icon", href: "/favicon.ico", sizes: "any" }],
@@ -48,6 +221,8 @@ gtag('config', 'G-434GQWY0J2');`,
       { text: "Editor", link: "/editor/" },
       { text: "FAQ", link: "/faq" },
       { text: "GitHub", link: "https://github.com/MageStudio/Mage" },
+      { text: "mage.studio", link: "https://mage.studio" },
+      { text: "Open editor", link: "https://mage.studio" },
     ],
 
     sidebar: {
