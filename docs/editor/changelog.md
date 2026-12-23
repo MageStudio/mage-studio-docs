@@ -1,15 +1,48 @@
+---
+description: What changed in Mage Studio, the browser-based 3D game editor, grouped by month, newest first.
+---
+
 # Changelog
 
 The editor ships continuously — this changelog groups the highlights by month.
 
+## December 2026
+
+- **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
+- **Starter scripts** — an entity's Scripts inspector has a **Starter scripts** menu with ready-made behaviours: platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, and Simple Collectible
+- **Script fields** — each attached script can expose fields that you edit per entity in the inspector, under the script
+- **Script order** — an entity's scripts keep the order you set, and reordering can be undone and redone with `Ctrl/Cmd+Z` and `Ctrl/Cmd+Shift+Z`
+- **Level script panel** — the level's script picker is redesigned with a card, toolbar and add menu; removing a script asks for confirmation, and a failed change restores the previous script
+- **Send Event and On Event nodes** in visual coding for messaging between scripts
+- **Starter library blocks** — Clamp Rotation, Lerp Between and Distance Check are added to the block library, library block descriptions show in the palette, and library blocks appear in palette search
+- **Entity tags** — add and remove tags in the inspector
+- A 404 page for unknown project and level addresses
+- Engine updated to `v4.2.2`
+
+## November 2026
+
+- **HUD editing** — add **Label**, **Button** and **Text Input** widgets from the Add menu or the Assets **UI** tab, drag them into the viewport, and move them there. A **HUD** node in the hierarchy lists them, the inspector edits their text, anchor, style and custom CSS, and **Toggle HUD** in the View group shows or hides the layer
+- **Visual coding — UI nodes** — Get UI Element, On UI Click / Change / Submit, Set UI Text / Value / Visible / Style, Get UI Text and Number To Text
+- **Visual coding — State nodes** — Get State, Set State, Add to State, On State Change, Undo State and Redo State, for the engine's new game state
+- **Entity labels** — a **Label** tab in the inspector turns a floating label on for a mesh or model and sets its text and offset; the Get Entity Label node lets scripts change it
+- **Works while paused** — input listener nodes have a **Works while paused** checkbox and, by default, stop firing while the game is paused
+- **Share** — the Publish button is now **Share**. The dialog has two tabs, **Play online** and **Download**; Download prepares a zip of your game that you can host yourself
+- **Collision panel** — restyled with a clearer layout for configuration and new variants
+- **Instanced rendering** — a switch in the level's simulation properties, and the FPS counter now shows draws, triangles and instanced meshes
+- **Model previews** render off the main thread, so the editor stays responsive while they draw
+- Fixes: deleting a library block instance removes its internals too (a leftover node could stop an entity from loading its physics); clicking the Level root keeps the scene selected; the FPS pills and notifications are laid out together at the bottom left; the preview releases its graphics context when it stops; switching away from the editor no longer leaves the engine running; collapsible inspector sections work with the keyboard
+- Only a project's owner can read or change its levels, scenes, entities, builds and deployments
+- Engine updated to `v3.34.0`, `v3.35.0`, then `v4.0.0` (state and HUD), `v4.1.0` (labels), `v4.1.1` and `v4.1.2`
+
 ## October 2026
 
+- **Game nodes** — Pause Game, Resume Game, Toggle Pause, Restart Level, Is Game Paused, On Game Paused and On Game Resumed; scripts get `onPause()` and `onResume()`
 - **Delete assets** — right-click an asset tile and choose **Delete**; deletion is blocked, with a list of what's using it, while the asset is still referenced by the scene or another asset
 - **Frozen library blocks** — a block dropped from the library is now a read-only instance linked to its library definition; expand it to view its internals, or choose **Detach from library (make editable)** to turn it back into an ordinary group
 - Game preview: switching to a non-start level now loads that level's assets instead of an empty scene
 - Copy/paste of the selected element works while a text field has focus, as long as no text is selected
 - Asset tiles wrap correctly at any panel width
-- Engine updated to `v3.31.1`: levels with spaces or capitals in their names load correctly, and each texture is fetched only once
+- Engine updated to `v3.31.1`: levels with spaces or capitals in their names load correctly, and each texture is fetched only once. Updated to `v3.32.1` later in the month, with pause and resume support
 
 ## September 2026
 
