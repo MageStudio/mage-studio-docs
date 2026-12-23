@@ -703,3 +703,47 @@ html {
   border: 1px solid var(--border-subtle) !important;
   border-radius: 8px;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   404 page
+   ═══════════════════════════════════════════════════════════ */
+
+.not-found {
+  padding: 64px 24px 96px;
+  text-align: center;
+}
+
+.not-found .code {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.not-found .title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.not-found .divider {
+  width: 64px;
+  height: 1px;
+  margin: 24px auto;
+  background: var(--border-default);
+}
+
+.not-found .quote {
+  color: var(--text-muted);
+}
+
+.not-found .links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.not-found .links a {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
