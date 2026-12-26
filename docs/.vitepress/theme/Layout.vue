@@ -24,6 +24,20 @@ onMounted(initAnalytics);
     <template #doc-after>
       <PrivacyLinks v-if="hasSidebar" />
     </template>
+    <!-- The default 404 has a single "take me home" link. Link the home page and both doc sets instead. -->
+    <template #not-found>
+      <div class="not-found">
+        <p class="code">404</p>
+        <h1 class="title">Page not found</h1>
+        <div class="divider"></div>
+        <blockquote class="quote">The page you are looking for does not exist.</blockquote>
+        <nav class="links">
+          <a href="/">Home</a>
+          <a href="/engine/">Engine docs</a>
+          <a href="/editor/">Editor docs</a>
+        </nav>
+      </div>
+    </template>
     <template #layout-bottom>
       <PrivacyLinks v-if="!hasSidebar || page.isNotFound" class="privacy-links-footer" />
     </template>

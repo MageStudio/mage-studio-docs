@@ -8,10 +8,10 @@ logic is site configuration and a theme extension that handles consent and analy
 
 ## Code map
 
-- `docs/.vitepress/config.mts`: the single site config (title, `head` tags, nav, sidebar, search, footer).
+- `docs/.vitepress/config.mts`: the single site config (title, `head` tags, nav, sidebar, search, footer). It also derives per-page metadata at build time: `transformPageData` fills a missing description from the page's first paragraph, `transformHead` adds canonical, Open Graph, Twitter and JSON-LD tags (`WebSite` on every page, `FAQPage` built from `docs/faq.md`), and the `vitepress-plugin-llms` plugin emits `llms.txt` and `llms-full.txt`. `cleanUrls`, `lastUpdated` and the sitemap (`https://docs.mage.studio`) are set here too.
 - `docs/.vitepress/theme/`: extends the default theme. `custom.css` holds style overrides.
   - `index.ts`: swaps in `Layout.vue`.
-  - `Layout.vue`: fills default-theme slots with the banner and the privacy links (below the content
+  - `Layout.vue`: fills default-theme slots with the 404 page (links to home, Engine and Editor docs), the banner and the privacy links (below the content
     on sidebar pages, under the footer elsewhere), and starts analytics once mounted.
   - `ConsentBanner.vue`: the consent card (Accept, Reject, Privacy).
   - `PrivacyLinks.vue`: "Privacy choices" (reopens the banner) and "Privacy".
@@ -21,10 +21,12 @@ logic is site configuration and a theme extension that handles consent and analy
 - `docs/engine/`: engine docs (`getting-started/`, `advanced/`, `utilities/`, `changelog.md`).
 - `docs/editor/`: editor docs (`getting-started/`, `scene/`, `inspector/`, `assets/`, `scripting/`,
   `build-and-deploy/`, `changelog.md`).
-- `docs/public/`: files served at the site root (favicons, icons, `site.webmanifest`, and editor screenshots under `img/editor/`). `docs/img/`, `docs/fonts/`: images and fonts.
+- `docs/public/`: files served at the site root (favicons, icons, `site.webmanifest`, `robots.txt`, `serve.json`, `img/logo.png`, and editor screenshots under `img/editor/`). `serve.json` holds the response headers used by `yarn start`. `docs/img/`, `docs/fonts/`: images and fonts.
 - `examples/`: standalone sample projects (`hello-cube`, `physics`, ...). `favicons/docs/`: source icon set.
 
 ## Data and control flow
+
+`yarn start` serves `docs/.vitepress/dist` with `serve` on port 3001 (not `vitepress preview`, which cannot set headers).
 
 `yarn build` runs `vitepress build docs`: VitePress reads `config.mts`, renders every Markdown file
 under `docs/` to a page, and writes the site to `docs/.vitepress/dist/`. A page appears in the
