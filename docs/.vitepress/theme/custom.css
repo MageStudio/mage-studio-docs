@@ -703,3 +703,117 @@ html {
   border: 1px solid var(--border-subtle) !important;
   border-radius: 8px;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Privacy links and consent banner
+   ═══════════════════════════════════════════════════════════ */
+
+.privacy-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  font-size: 0.875rem;
+}
+
+.privacy-links-footer {
+  position: relative;
+  z-index: var(--vp-z-index-footer);
+  margin-top: 0;
+  padding: 16px 24px;
+  background: var(--surface-toolbar);
+}
+
+.privacy-links a,
+.privacy-links button {
+  font: inherit;
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+.privacy-links a:hover,
+.privacy-links button:hover {
+  color: var(--accent-orange);
+}
+
+/* Below the mobile sidebar and the search dialog. */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: calc(var(--vp-z-index-backdrop) - 1);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* To the right on wide screens, clear of the sidebar. */
+@media (min-width: 960px) {
+  .consent {
+    left: auto;
+  }
+}
+
+.consent-status {
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.consent-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.consent-btn,
+.consent-close {
+  font: inherit;
+  height: 36px;
+  padding: 0 16px;
+  font-weight: 600;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+}
+
+.consent-btn {
+  min-width: 104px;
+  background: var(--surface-elevated);
+}
+
+.consent-btn:hover {
+  border-color: var(--action-primary);
+}
+
+.consent-link {
+  color: var(--accent-gold);
+  text-decoration: underline;
+}
+
+.consent-close {
+  margin-left: auto;
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consent {
+    animation: consent-in 0.2s ease-out;
+  }
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
