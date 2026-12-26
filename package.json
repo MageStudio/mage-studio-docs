@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/MageStudio/mage-docs#readme",
   "devDependencies": {
+    "posthog-js": "1.467.5",
     "serve": "^14.2.8",
     "vitepress": "^1.5.0",
     "vitepress-plugin-llms": "^1.15.0"
