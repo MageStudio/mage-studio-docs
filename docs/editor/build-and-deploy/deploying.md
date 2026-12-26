@@ -2,18 +2,19 @@
 
 Once you have a successful build, you can deploy it to the cloud to make your game playable via a public URL.
 
-## Publishing
+## Sharing your game
 
-Click the **Publish** button in the top toolbar to open the deployment modal. From here you can create a new deployment or update an existing one.
+Click the **Share** button in the top toolbar to open the **Share your game** dialog. It has two tabs: **Play online**, where you create or update a deployment, and **Download**. This page covers **Play online**.
 
 ### Creating a New Deployment
 
 When publishing for the first time:
 
-1. Click **Publish** in the top toolbar
+1. Click **Share** in the top toolbar and stay on the **Play online** tab
 2. Select the **build** you want to deploy from the build selector
 3. Choose a **start level** — the level that loads first when a player opens your game
-4. Click **Deploy**
+4. Optionally turn on **List in the gallery** (see [Listing in the gallery](#listing-in-the-gallery))
+5. Click **Publish**
 
 Your game will be available at a URL in the format:
 
@@ -25,11 +26,29 @@ https://{deployment-name}.play.mage.studio
 
 To update a deployed game with a new build:
 
-1. Click **Publish** in the top toolbar
-2. The modal shows your current deployment with its URL and status
+1. Click **Share** in the top toolbar and stay on the **Play online** tab
+2. The dialog shows your current deployment with its URL and status
 3. Select a new **build** from the build selector
 4. Optionally change the **start level**
 5. Click **Update**
+
+## Listing in the gallery
+
+The **List in the gallery** switch controls whether your game appears in the public gallery on `play.mage.studio`. It is **off by default**, so a new deployment is only reachable by people who have its link.
+
+When you turn it on:
+
+- The game's **name and link** appear in the gallery. Nothing else from your project is listed.
+- The project name is the name shown, and the switch displays it as "Shown as" followed by your project name.
+- Search engines can find the game.
+
+Games that are **Offline** are never listed. While a deployment is offline the switch is disabled and shows "An offline game isn't listed."
+
+### Unlisting a game
+
+Open **Share**, switch **List in the gallery** off and click **Update**. The game is removed from the gallery.
+
+An unlisted game stays playable by anyone who has its link, and it asks search engines not to index it. Search engines may take some time to drop a page they already indexed.
 
 ## Deployment Status
 
@@ -38,13 +57,13 @@ Each deployment has a status indicator:
 | Status | Description |
 |--------|-------------|
 | **Online** | The deployment is live and accessible at its URL |
-| **Offline** | The deployment exists but is not publicly accessible |
+| **Offline** | The deployment exists but is not publicly accessible, and it is not listed in the gallery |
 
 You can toggle the status to take a deployment offline without deleting it.
 
 ## Deployment URL
 
-The deployment URL is displayed in the publish modal with a copy button for convenience. You can also click the external link button next to the Publish button to open the deployed game in a new tab.
+The deployment URL is displayed in the **Share** dialog with a copy button for convenience. The dialog also shows a "Live at" link next to the URL that links to the deployed game.
 
 ## How Deployments Work
 
