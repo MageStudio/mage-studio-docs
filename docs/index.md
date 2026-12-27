@@ -26,7 +26,7 @@ features:
   - icon: 💬
     title: Community
     details: Join our Discord server to get in touch, raise issues, and see upcoming projects.
-    link: https://discord.gg/YvyMRcvd77
+    link: https://discord.gg/NR5ZDGFG5j
     linkText: Join Discord
 ---
 
