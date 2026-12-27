@@ -1,3 +1,7 @@
+---
+description: "Build game logic in the editor by connecting nodes, with no code needed. Visual scripts compile to JavaScript when you build your project."
+---
+
 # Visual Scripts
 
 Visual scripts let you build game logic using a node-based editor — no code required. You connect nodes together to define behaviors, reactions to events, and game flow. Behind the scenes, visual scripts are compiled to JavaScript.

@@ -1,3 +1,7 @@
+---
+description: "Add shapes, models, lights and other entities to a scene from the Add menu in the editor toolbar, or by dragging assets into the viewport."
+---
+
 # Adding Elements
 
 You can add new entities to your scene using the **Add** menu in the floating toolbar or by dragging assets from the assets panel into the viewport.

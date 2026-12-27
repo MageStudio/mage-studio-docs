@@ -1,3 +1,7 @@
+---
+description: "Publish a build from the editor to a public play.mage.studio URL with Share, update it later, list it in the gallery and manage its status."
+---
+
 # Deploying
 
 Once you have a successful build, you can deploy it to the cloud to make your game playable via a public URL.

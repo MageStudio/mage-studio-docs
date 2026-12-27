@@ -1,3 +1,7 @@
+---
+description: "Upload and organise models, textures, audio, video and scripts in the editor's assets panel, with drag-and-drop and the alpha file size limit."
+---
+
 # Assets
 
 Assets are the files that make up your game — 3D models, textures, audio, video, and scripts. The assets panel in the editor provides a central place to upload, organize, and manage all the files used in a level.

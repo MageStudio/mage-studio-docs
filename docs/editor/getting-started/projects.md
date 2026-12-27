@@ -1,3 +1,7 @@
+---
+description: "Create, switch, rename and delete projects in the editor, and see what a project holds and the alpha limits on storage, deployments and uploads."
+---
+
 # Projects
 
 A project is the top-level container for everything in Mage Editor. It holds your levels, assets, scripts, builds, and deployments.

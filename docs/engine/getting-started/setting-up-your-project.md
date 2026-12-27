@@ -1,3 +1,7 @@
+---
+description: "Set up an index.html page and a JavaScript entry point to start a Mage Engine project, the second step of the engine getting-started tutorial."
+---
+
 # Setting up your project
 
 ## index.html
