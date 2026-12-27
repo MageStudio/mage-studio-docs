@@ -1,6 +1,101 @@
+---
+description: Release notes for Mage Engine, the npm library behind Mage Studio, newest version first.
+---
+
 # Changelog
 
-## patch: `v3.31.1` **Latest**
+## patch: `v4.2.2` **Latest**
+
+Build fix for the physics worker:
+- `dist/mage.js` published in `v4.2.0` and `v4.2.1` still contained an unresolved `worker:` import, which broke bundlers that consume the package. The physics worker is bundled into `dist/mage.js` again; upgrade from those two versions
+- The bundled examples now load `ammo.js` from the right path
+- The engine build now fails on unresolved imports, so this can't ship again
+
+## patch: `v4.2.1`
+
+Smaller package:
+- The package now ships a single bundled type file, `dist/mage.d.ts`, instead of one declaration file per module (the package had grown to 189 files). Editors pick it up automatically through the `types` field
+- Working on the engine repository itself now requires Node 24 or newer. Using the published package is unaffected
+
+## minor: `v4.2.0`
+
+TypeScript:
+- Mage Engine is now written in TypeScript and ships type declarations, so imports from `mage-engine` get autocompletion and type checking in TypeScript projects and in editors that read types
+- No change to the runtime API
+
+## patch: `v4.1.2`
+
+- `GameRunner.restart()` now brings `Input` back: keyboard, mouse and gamepad were disabled by the disposal of the old level and scripts in the restarted level found `Input.keyboard` undefined. `Input` is re-enabled with its previous options
+
+## patch: `v4.1.1`
+
+Physics fixes:
+- Moving or rotating a physics-enabled child of a compound body now updates its collider in place. Before, each change rebuilt the whole compound, which was very costly for an animated child and could feed a stale rotation into the new body. Changing a child's scale still rebuilds the compound
+- The physics worker now resolves its host against the page URL, so an empty or root-relative assets base URL (such as the one used by hosted games) loads `ammo.js` from the correct origin
+
+## minor: `v4.1.0`
+
+Floating entity labels:
+- New `Entity.setLabel`, `getLabel`, `hasLabel` and `removeLabel` attach a text label to any entity. The label is a DOM element that follows the entity on screen, projected every frame, inside the HUD layer
+- Labels are saved with the level and restored when it is imported, and they follow the HUD edit-mode rules
+- The `Label` entity is deprecated; use entity labels instead
+
+## major: `v4.0.0`
+
+The Redux store is gone and a new game state store takes its place.
+
+**What breaks**
+- The `store`, `Provider` and `connect` exports are removed, and so are the `redux`, `redux-thunk` and `inferno-redux` dependencies. Code that imported them from `mage-engine` must move to `state` (below)
+- `Level` no longer calls `onStateChange`, and levels are no longer subscribed to a store. Move that logic to `state.subscribe`
+- The `loading` option of `GameRunner.start` (which restored a level from saved storage) and the engine's old `localStorage` level storage are removed. Use `state.save` and `state.load` for saves
+- The engine no longer tracks network or location changes in a store
+
+**New: game state**
+- New `state` export: a store for your game's data with `get`, `set`, `update`, `remove`, `setDefault`, `batch`, `subscribe`, `snapshot` and `hydrate`. Values are addressed by path and validated, and the tree is immutable
+- State has a game scope (kept across levels) and a level scope (cleared when a level is disposed); level-owned subscriptions are removed with the level
+- Undo and redo through `state.history` (`undo`, `redo`, `canUndo`, `canRedo`, `entries`, `goTo`), with the depth set by `Config.state()` (default 100 entries)
+- Saves with `state.save`, `load`, `listSaves` and `deleteSave`, stored in `localStorage` by default; pass your own adapter to `state.setStorage` to store them elsewhere. A level can restore a save and autosave on change through its `state` config (`persist`)
+
+**Teardown fixes**
+- Disposing a level now releases its WebGL context and canvas, physics worker memory (bodies, vehicles, shapes and temporaries), dead particle emitters, stale sound timers and post-processing resources
+- Keyboard, `Input` and first-person controls register handlers that can be removed, so re-enabling them no longer stacks listeners. `Input` is disabled when a level is disposed and rebuilt when re-enabled
+- Fixed errors when disposing a path that never started, a material array, a disabled script's `onDispose`, and a deferred sound that was never set up
+
+## minor: `v3.35.0`
+
+HUD:
+- New `UI` export: a DOM layer over the game (`.mage-hud`) with **label**, **button** and **input** widgets, placed by one of nine anchors (`top-left` through `bottom-right`) plus an offset
+- `UI.create`, `get`, `has`, `getAll`, `remove`, `clear` and `loadHUD` manage widgets. Each widget handle has `setText`, `getText`, `setValue`, `getValue`, `setStyle`, `setAnchor`, `show`, `hide` and `on`/`off` for `click`, `change` and `submit`
+- The HUD is built for each level from `Config.ui(path).hud` before `onCreate` and `onStart`, and cleared when the level is disposed
+- `UI.setEditMode` lets an editor select and move widgets
+- Keyboard input is ignored while the focus is in a form field (inputs, text areas, selects, editable content), so typing in a HUD input doesn't move the player
+
+## minor: `v3.34.0`
+
+- Version bump; no functional changes.
+
+## minor: `v3.33.0`
+
+Instancing is wired into levels:
+- Set `rendering: { instancing: true }` in the level config to draw repeated identical model meshes as one instanced draw each. Picking, physics, scripts and saves are unchanged
+- `Stats` now reports the number of instanced groups and meshes
+
+## patch: `v3.32.1`
+
+- The npm package now contains only `dist/mage.js` and `dist/ammo.js` (plus `LICENSE`, `README` and `package.json`). `v3.32.0` accidentally included a local worktree (28,000 files)
+
+## minor: `v3.32.0`
+
+Pause and resume:
+- New `GameRunner.pause()`, `resume()`, `togglePause()`, `isPaused()` and `restart()`. Pausing freezes the level update, physics, tweens and, unless you pass `{ audio: false }`, audio
+- Levels get `onPause()` and `onResume()` hooks
+- Input is paused too: listeners don't fire while paused unless added with `{ whilePaused: true }`. Keys and buttons released during a pause are delivered as releases when the game resumes
+- A failed `restart()` removes the loading screen and rejects, so it can be retried
+- New opt-in `Instancing` module and `Config.rendering()` for drawing identical meshes as instances (wired into levels in `v3.33.0`)
+- Render stats stream to the editor, and the transform gizmo is drawn in its own scene so it no longer interferes with the game scene
+- Fixed `getConnectedGamepads` throwing where `navigator` doesn't exist (workers, server-side rendering)
+
+## patch: `v3.31.1`
 
 Level loading fixes:
 - Levels whose names contain spaces or capitals (e.g. "Sunny Meadow") now load their preloaded assets — level asset keys keep their exact case instead of being lowercased
