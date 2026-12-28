@@ -1,3 +1,7 @@
+---
+description: "A tour of the editor workspace: the header, 3D viewport, hierarchy, inspector and assets panel, and how to resize and use each area."
+---
+
 # Interface Overview
 
 The Mage Editor interface is organized into distinct areas, each serving a specific purpose. This page walks through each section of the workspace.

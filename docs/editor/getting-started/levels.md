@@ -1,3 +1,7 @@
+---
+description: "Levels are the game scenes in an editor project. Create and switch levels, rename or delete them, and choose the start level that loads first."
+---
+
 # Levels
 
 A level represents a single game scene within a project. Each level has its own scene graph, entities, and assets.

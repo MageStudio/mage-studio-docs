@@ -1,3 +1,7 @@
+---
+description: "Build compiles your editor project into a standalone game bundle. See what a build does, how to start one and how build history works."
+---
+
 # Building
 
 Building compiles your project into a standalone game bundle that can be deployed and played in a browser.

@@ -1,3 +1,7 @@
+---
+description: "Install Mage Engine in your project with one npm command, the first step of the engine tutorial for building 3D games in JavaScript."
+---
+
 # Installation
 
 Installing the Engine is as simple as running the following npm command:

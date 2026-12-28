@@ -451,6 +451,10 @@ export default defineConfig({
           items: [
             { text: "Introduction", link: "/editor/" },
             {
+              text: "Quick Start",
+              link: "/editor/getting-started/quick-start",
+            },
+            {
               text: "Interface Overview",
               link: "/editor/getting-started/interface",
             },

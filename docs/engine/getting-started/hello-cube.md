@@ -1,3 +1,7 @@
+---
+description: "Add a cube to your first Mage Engine level: import Cube, set its size and colour, and see a 3D object in the browser in a few lines of code."
+---
+
 # Hello Cube
 
 Adding a cube to the scene is incredibly straightforward. What you need to do is import it from `mage-engine` and create a new instance of it. Our newly created `FirstLevel` will look like this:

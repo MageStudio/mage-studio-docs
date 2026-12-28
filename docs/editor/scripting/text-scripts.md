@@ -1,3 +1,7 @@
+---
+description: "Write game logic in JavaScript with the editor's built-in code editor. Scripts extend the engine's BaseScript class and attach to entities."
+---
+
 # Text Scripts
 
 Text scripts let you write game logic in JavaScript using a built-in code editor. Scripts extend the Mage Engine's `BaseScript` class and are attached to entities to control their behavior.

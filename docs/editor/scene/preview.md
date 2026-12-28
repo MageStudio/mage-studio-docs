@@ -1,3 +1,7 @@
+---
+description: "Play your game inside the editor without building or deploying. The preview runs the real engine, so physics, scripts and controls match the game."
+---
+
 # Game Preview
 
 The game preview lets you play your game directly inside the editor — no build or deployment required. The preview runs the real engine bundle in a sandboxed frame, so **physics, scripts, and controls behave exactly as in the published game**.

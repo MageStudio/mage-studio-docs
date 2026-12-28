@@ -1,3 +1,7 @@
+---
+description: "The editor is Mage Studio's browser-based 3D scene editor, with a viewport, inspector, assets, scripting, preview and one-click publishing. In alpha."
+---
+
 # Mage Editor
 
 Mage Editor is a browser-based 3D game editor built on top of the [Mage Engine](/engine/). It provides a visual workspace for building 3D scenes, managing assets, scripting game logic, and deploying your games to the cloud.
@@ -40,6 +44,6 @@ All panels are resizable using draggable splitters, so you can adjust the layout
 
 ## Getting Started
 
-If you're new to Mage Editor, start with the [Interface Overview](/editor/getting-started/interface) to familiarize yourself with the workspace, then move on to [Projects](/editor/getting-started/projects) and [Levels](/editor/getting-started/levels) to learn how to organize your work.
+If you're new to Mage Editor, follow the [quick start](/editor/getting-started/quick-start) to go from sign-up to a published game. Then read the [Interface Overview](/editor/getting-started/interface) to familiarize yourself with the workspace, then move on to [Projects](/editor/getting-started/projects) and [Levels](/editor/getting-started/levels) to learn how to organize your work.
 
 See the [changelog](/editor/changelog) for recent updates.
