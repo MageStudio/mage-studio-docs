@@ -11,6 +11,11 @@ Follow camera:
 - `camera.shake(strength, seconds)` shakes the view, and is skipped when the player prefers reduced motion
 - See [Camera](/engine/advanced/core/camera)
 
+Entity movements:
+- `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
+- A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
+- The entity page now documents the third argument as an options object; it was listed as `easing`. See [Movement options](/engine/advanced/core/entity#movement-options)
+
 ## patch: `v4.2.2`
 
 Build fix for the physics worker:

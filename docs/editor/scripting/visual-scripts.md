@@ -88,6 +88,57 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Go To / Rotate To / Scale To** | Smoothly animate to a target value |
 | **Fade To** | Smoothly animate opacity |
 
+Each transition node has a **Curve** choice and a **finished** output:
+
+| Curve | Movement |
+|-------|----------|
+| **Constant** | Steady speed from start to end. This is the default, and it looks the same as it did before Curve existed |
+| **Ease in** | Starts slowly and speeds up |
+| **Ease out** | Starts fast and slows down at the end |
+| **Ease in and out** | Slow at both ends, fastest in the middle |
+
+The **finished** output runs the Action it is connected to once the movement has reached its target. For example, to shrink an entity and then remove it, connect **Scale To**'s `finished` output to an Action that contains **Destroy Entity**. The entity is destroyed only after it has finished shrinking.
+
+A new movement of the same kind on the same entity stops the one before it: starting a second **Go To** while the first is still moving replaces it instead of fighting it. Go To, Rotate To, Scale To and Fade To count as four different kinds, so a Go To and a Scale To can run together. The `finished` output of a movement that was stopped this way does not run, and neither does the output of a movement whose entity was destroyed.
+
+::: tip
+Curve and `finished` need engine `v4.3.0` or newer, the version Mage Studio uses. Graphs saved before these options existed keep working as they did.
+:::
+
+### Time Nodes
+
+The **Time** category of the palette holds three nodes for scripts that need to wait, repeat or limit how often something happens. They work in entity scripts and in level scripts. Every **Seconds** field takes a typed number, or a number node wired into it.
+
+| Node | Inputs | What it does |
+|------|--------|--------------|
+| **Wait** | Seconds | Runs the connected Action once, that many seconds after it is triggered. Triggering it again while it is waiting starts the wait over |
+| **Every** | Seconds, Start after, On | Runs the connected Action over and over, once every `Seconds`. It starts counting when the script starts |
+| **Cooldown** | Seconds | Lets the first trigger through and ignores every other trigger until `Seconds` have passed |
+
+**Every** has two extra inputs. **Start after** is the time before the first run: leave it empty and the first run comes after one full interval. For example, Every 2 with Start after 1 runs at about 1, 3 and 5 seconds. The optional **On** input takes a true or false value: false stops the timer, and true starts it again from the beginning.
+
+#### Triggering Wait and Cooldown
+
+**Wait** and **Cooldown** need something to trigger them. There are two ways:
+
+- **A wired trigger.** Connect an event node, a Branch or another node's Action output to the node's `trigger` input. Only that wire triggers it.
+- **Running with an Action.** Put the node inside an Action node and leave its `trigger` input unconnected. It is triggered each time that Action runs.
+
+A Wait or Cooldown that sits outside any Action and has no wire on `trigger` is never triggered.
+
+For example, Wait 0.65 after an On Collision event runs its Action about 0.65 seconds after each collision. Cooldown 1 after a key press runs its Action once even if the key is pressed five times in half a second, and runs it again for the first press after that second is over.
+
+#### Pausing, destroying and restarting
+
+- Time nodes follow game time. While the game is paused they stop counting, and when it resumes they go on from where they were. A Wait of 1 second that is paused for 3 seconds still runs 1 second of play time after its trigger.
+- When the entity that owns the script is destroyed, or the level is restarted or left, its time nodes are dropped. A pending Wait or Every never runs late, and nothing is reported as an error.
+
+#### Zero or negative seconds
+
+- **Wait** runs its Action on the next frame.
+- **Every** runs its Action once per frame.
+- **Cooldown** never blocks: every trigger goes through.
+
 ### Material Nodes
 
 | Node | Description |
