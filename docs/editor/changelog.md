@@ -10,7 +10,6 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 - **Follow camera** — a **Follow** tab in the camera inspector makes the camera follow an entity, with offset, look-ahead, follow speeds and a width to keep in view; the camera preview shows the follow view. The Platformer template uses it
 - **Shake Camera and Set Camera Target nodes** in visual coding
-
 - **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
 - **Transition nodes** — Go To, Rotate To, Scale To and Fade To get a **finished** output that runs an action when the movement ends, and a **Curve** choice: Constant, Ease in, Ease out or Ease in and out. A new movement of the same kind on an entity now stops the previous one
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
