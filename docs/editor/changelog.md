@@ -8,6 +8,8 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Burst effect** — a new **Burst** element under FX: short bursts of coloured pieces with Colour, Amount, Force, Fall, Lifetime and Size settings and a **Play** button to preview it while editing. Needs engine `v4.3.0`
+- **Particle nodes** — a new **Particles** category in visual coding with **Play Particles** (effect, optional position) and **Stop Particles**. See [Visual Scripts](/editor/scripting/visual-scripts#particle-nodes)
 - **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
 - **Transition nodes** — Go To, Rotate To, Scale To and Fade To get a **finished** output that runs an action when the movement ends, and a **Curve** choice: Constant, Ease in, Ease out or Ease in and out. A new movement of the same kind on an entity now stops the previous one
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
