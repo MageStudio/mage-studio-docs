@@ -59,7 +59,7 @@ You can drag files directly from your file system into the viewport to import th
 
 ## Camera Preview
 
-When your scene contains a camera entity, a small preview overlay appears in the corner of the viewport. This preview shows the scene from the camera's perspective in real time, giving you a quick look at how the game will appear to the player without leaving the editor. To actually play the game inside the editor, use the [Game Preview](/editor/scene/preview).
+When your scene contains a camera entity, a small preview overlay appears in the corner of the viewport. This preview shows the scene from the camera's perspective in real time, giving you a quick look at how the game will appear to the player without leaving the editor. If the camera has a [Follow](/editor/inspector/camera#follow) target, the preview shows the view the camera has at the start of the level, with the target where it is now. It can't show the result on a narrow screen when **Keep this width in view** is set. To actually play the game inside the editor, use the [Game Preview](/editor/scene/preview).
 
 ## Loading Feedback
 

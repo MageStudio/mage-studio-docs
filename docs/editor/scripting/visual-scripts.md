@@ -150,7 +150,13 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 |------|-------------|
 | **Set Camera Position** | Move the camera |
 | **Set Camera Look At** | Point the camera at a target |
+| **Shake Camera** | Shake the view for a moment. Takes a **Strength** and a number of **Seconds** (both default to 0.5), typed or connected |
+| **Set Camera Target** | Make the camera follow the connected entity. With no entity connected, the camera stops following |
 | **Set Orbit Enabled** | Enable/disable orbit controls |
+
+Set Camera Position and Set Camera Look At have no effect while the camera is following an entity, whether it was set up in the [Follow tab](/editor/inspector/camera#follow) or by Set Camera Target. Stop following first.
+
+Shake Camera is skipped for players who prefer reduced motion. If Set Camera Target is given an entity that can't be found at run time, the camera stays where it is.
 
 ### Variable Nodes
 

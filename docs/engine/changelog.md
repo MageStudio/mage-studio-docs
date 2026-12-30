@@ -4,7 +4,14 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 # Changelog
 
-## patch: `v4.2.2` **Latest**
+## minor: `v4.3.0` **Latest**
+
+Follow camera:
+- The scene camera can follow an entity: `setFollow`, `getFollow`, `isFollowing`, `setFollowTarget`, `stopFollowing` and `getFollowView`
+- `camera.shake(strength, seconds)` shakes the view, and is skipped when the player prefers reduced motion
+- See [Camera](/engine/advanced/core/camera)
+
+## patch: `v4.2.2`
 
 Build fix for the physics worker:
 - `dist/mage.js` published in `v4.2.0` and `v4.2.1` still contained an unresolved `worker:` import, which broke bundlers that consume the package. The physics worker is bundled into `dist/mage.js` again; upgrade from those two versions

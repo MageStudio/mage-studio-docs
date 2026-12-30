@@ -8,6 +8,8 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Follow camera** — a **Follow** tab in the camera inspector makes the camera follow an entity, with offset, look-ahead, follow speeds and a width to keep in view; the camera preview shows the follow view. The Platformer template uses it
+- **Shake Camera and Set Camera Target nodes** in visual coding
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
 - **Starter scripts** — an entity's Scripts inspector has a **Starter scripts** menu with ready-made behaviours: platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, and Simple Collectible
 - **Script fields** — each attached script can expose fields that you edit per entity in the inspector, under the script
@@ -17,7 +19,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **Starter library blocks** — Clamp Rotation, Lerp Between and Distance Check are added to the block library, library block descriptions show in the palette, and library blocks appear in palette search
 - **Entity tags** — add and remove tags in the inspector
 - A 404 page for unknown project and level addresses
-- Engine updated to `v4.2.2`
+- Engine updated to `v4.2.2`, then `v4.3.0` (follow camera)
 
 ## November 2026
 
