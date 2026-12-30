@@ -19,7 +19,11 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **Starter library blocks** — Clamp Rotation, Lerp Between and Distance Check are added to the block library, library block descriptions show in the palette, and library blocks appear in palette search
 - **Entity tags** — add and remove tags in the inspector
 - A 404 page for unknown project and level addresses
-- Engine updated to `v4.2.2`
+- **Triggers** — a **Trigger** switch in the Physics tab turns a Box, Sphere or Model Shape collider into an area that things pass through. It hides Mass, Kinematic and Collision Events, and is drawn as a dashed blue outline when colliders are shown. See [Triggers](/editor/inspector/physics#triggers)
+- **On Enter and On Leave nodes** — a visual coding node pair for triggers, with an optional **Only tag** and an **other** output that holds the entity that entered or left. A node pointed at an entity without a trigger shows a warning
+- **Simple Collectible** uses the entity's trigger when it has one, so the player runs through it without being slowed, and works as before otherwise
+- **Disable Physics** now removes only the entity's physics body; the entity itself stays in the scene
+- Engine updated to `v4.2.2`, then `v4.3.0`
 
 ## November 2026
 

@@ -6,6 +6,11 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 ## minor: `v4.3.0` **Latest**
 
+Triggers:
+- The new `trigger` option on `enablePhysics()` turns a `BOX`, `SPHERE` or `MODEL_SHAPE` collider into an area that things pass through. It fires `PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER` and `LEAVE` once per visitor, with `data.other` and `data.otherUuid`
+- New `isTrigger()` on elements, and `disablePhysics()` to switch an element's collider off (calling `enablePhysics()` with no arguments reuses the stored options). Disabling a trigger makes everything inside leave
+- See [Triggers](/engine/advanced/physics#triggers)
+
 Entity movements:
 - `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
 - A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves

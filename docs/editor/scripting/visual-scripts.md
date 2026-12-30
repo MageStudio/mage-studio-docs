@@ -170,7 +170,19 @@ For example, Wait 0.65 after an On Collision event runs its Action about 0.65 se
 | **Set / Get Angular Velocity** | Control rotational speed |
 | **Get Physics State** | Read the body's simulation state |
 | **On Collision** | Fires when the entity collides |
+| **On Enter** | Runs once when something enters the entity's trigger |
+| **On Leave** | Runs once when something leaves the entity's trigger |
 | **Set Physics Position / Rotation** | Teleport the physics body |
+
+#### On Enter and On Leave
+
+Both nodes take an **entity** input, which must have **Trigger** turned on in its [Physics tab](/editor/inspector/physics#triggers). If it doesn't, the node shows a warning, "This entity has no trigger".
+
+- **Only tag** (optional) limits the node to visitors that have that tag. Leave it empty to react to anything. On Leave also reacts to a visitor that had the tag when it entered, even if it was destroyed or lost the tag inside.
+- The **action** output runs once per visitor.
+- The **other** output holds the entity that entered or left. It is empty when that entity was destroyed.
+
+Use **other** to act on the visitor, for example to hurt the player who walked into a trap. A thing destroyed or disabled inside a trigger counts as leaving, and a trigger that is disabled makes everything inside leave. **Disable Physics** removes only the entity's physics body; the entity stays in the scene.
 
 ### Controls Nodes
 
