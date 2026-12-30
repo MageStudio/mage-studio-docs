@@ -6,6 +6,14 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 ## minor: `v4.3.0` **Latest**
 
+Sounds:
+- `sound.play` takes an options object, `{ volume, loop, pitch, mode, delay, ramp }`. A missing key means the sound's own value. `mode: "overlap"` adds a copy on top of the playing ones, up to 8 at once; the default `"restart"` starts again. The older `play(volume, delay, ramp)` form still works
+- New `pause()`, which a later `play` continues from, and `stop()` goes back to the start. New `setSource`, `setLoop` and `setAutoplay`, and `setVolume` takes 0 to 1 and is kept for later plays
+- **Default volumes went down**: the master volume now starts at `1` (it was `2`) and a sound's own volume at `1` (it was `5`). Existing games may sound quieter; raise the volume where you need it
+- Browsers block sound until the first tap or key press: one-shot sounds asked for before it are skipped and looping ones start at it. Sounds also pause with the game
+- New `Audio.setEditMode(boolean)`: while on, no sound starts
+- The audio page now documents these, with the right imports, and no longer lists methods the engine does not have. See [Audio](/engine/advanced/assets/audio)
+
 Entity movements:
 - `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
 - A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves

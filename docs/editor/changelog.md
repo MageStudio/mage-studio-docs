@@ -8,6 +8,8 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Sound nodes** — **Play Sound**, **Stop Sound**, **Pause Sound** and **Set Volume** in the Audio category of visual coding, for entity and level scripts. Play Sound has Volume, Loop, Pitch and "If already playing" (Start again or Play on top, up to 8 copies at once), and the nodes warn when the entity isn't a sound or has no file. See [Visual Scripts](/editor/scripting/visual-scripts#sound-nodes)
+- **Sound inspector** — pick a sound's file from your project's audio, set Volume (0 to 1), Loop and Autoplay, and press Play to hear it. Placed sounds stay silent while you edit. See [Inspector](/editor/inspector/properties#audio)
 - **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
 - **Transition nodes** — Go To, Rotate To, Scale To and Fade To get a **finished** output that runs an action when the movement ends, and a **Curve** choice: Constant, Ease in, Ease out or Ease in and out. A new movement of the same kind on an entity now stops the previous one
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
