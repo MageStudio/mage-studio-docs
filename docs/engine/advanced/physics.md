@@ -327,6 +327,38 @@ sensor.enablePhysics({
 To know when something enters or leaves an area, use a [trigger](#triggers) instead: it reports one event when something comes in and one when it goes out, rather than a contact on every step.
 :::
 
+### Ray Colliders
+
+Elements can also detect collisions using ray-based colliders:
+
+Elements detect collisions using ray-based colliders:
+
+```javascript
+import { constants } from 'mage-engine';
+
+const { VECTOR_FRONT, VECTOR_DOWN, DOWN } = constants;
+
+// Set up colliders in the directions you care about
+player.setColliders(
+    [VECTOR_FRONT, VECTOR_DOWN],
+    [{ near: 0.5 }, { near: 0.5 }]
+);
+
+// Check all colliders — dispatches a collision event when something is hit
+const collisions = player.checkCollisions();
+
+// Or check a single direction (e.g. ground detection)
+const ground = player.isCollidingOnDirection(DOWN);
+```
+
+Each collider accepts `near`, `far` (default `10`), `offset` (`{ x, y, z }`) and `debug` options. Available direction vectors: `VECTOR_UP`, `VECTOR_DOWN`, `VECTOR_LEFT`, `VECTOR_RIGHT`, `VECTOR_FRONT`, `VECTOR_BACK`.
+
+Collision state for physics bodies is also available via the physics state:
+
+```javascript
+element.getPhysicsState();  // includes collision information from the simulation
+```
+
 ---
 
 ## Triggers
@@ -338,8 +370,8 @@ Triggers are available since **v4.3.0**. Turn an element into a trigger with the
 ```javascript
 import { Cube, PHYSICS_EVENTS } from 'mage-engine';
 
-const zone = new Cube(4, 2, 4);
-zone.setPosition({ x: 0, y: 1, z: 0 });
+const zone = new Cube(4);
+zone.setPosition({ x: 0, y: 2, z: 0 });
 zone.enablePhysics({ colliderType: 'BOX', trigger: true });
 
 zone.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER, ({ data }) => {
@@ -351,7 +383,7 @@ zone.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.LEAVE, ({ data }) => {
 });
 ```
 
-The `trigger` option works with the `BOX`, `SPHERE` and `MODEL_SHAPE` colliders. With `PLAYER`, `VEHICLE` or `NONE` it has no effect. A trigger has no mass and does not fall, but you can move it from scripts or animations, and it follows its parent.
+The `trigger` option works with the `BOX`, `SPHERE` and `MODEL_SHAPE` colliders. With `PLAYER`, `VEHICLE` or `NONE` it has no effect: the element stays a normal solid collider. This is about the trigger itself. A `PLAYER` or a `VEHICLE` can still be the visitor that enters a trigger. A trigger has no mass and does not fall, but you can move it from scripts or animations, and it follows its parent.
 
 ### Events
 
@@ -396,38 +428,6 @@ zone.enablePhysics();    // switch it back on with the options it had
 
 - **Disabling a trigger** makes every visitor inside leave: `LEAVE` fires once for each.
 - **Destroying a trigger** fires no `LEAVE` events, since the trigger is gone along with its listeners.
-
-### Ray Colliders
-
-Elements can also detect collisions using ray-based colliders:
-
-Elements detect collisions using ray-based colliders:
-
-```javascript
-import { constants } from 'mage-engine';
-
-const { VECTOR_FRONT, VECTOR_DOWN, DOWN } = constants;
-
-// Set up colliders in the directions you care about
-player.setColliders(
-    [VECTOR_FRONT, VECTOR_DOWN],
-    [{ near: 0.5 }, { near: 0.5 }]
-);
-
-// Check all colliders — dispatches a collision event when something is hit
-const collisions = player.checkCollisions();
-
-// Or check a single direction (e.g. ground detection)
-const ground = player.isCollidingOnDirection(DOWN);
-```
-
-Each collider accepts `near`, `far` (default `10`), `offset` (`{ x, y, z }`) and `debug` options. Available direction vectors: `VECTOR_UP`, `VECTOR_DOWN`, `VECTOR_LEFT`, `VECTOR_RIGHT`, `VECTOR_FRONT`, `VECTOR_BACK`.
-
-Collision state for physics bodies is also available via the physics state:
-
-```javascript
-element.getPhysicsState();  // includes collision information from the simulation
-```
 
 ---
 
