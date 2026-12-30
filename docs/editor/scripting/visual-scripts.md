@@ -198,7 +198,7 @@ The four sound nodes work in entity and level scripts. Each one has an **entity*
 | Field | Default | Description |
 |-------|---------|-------------|
 | **Volume (0-1)** | empty ("Sound's own") | Volume for this play only. Empty uses the volume set in the inspector. Accepts a wired number |
-| **Loop** | Off | **Sound's own**, **On** or **Off** |
+| **Loop** | Sound's own | **Sound's own**, **On** or **Off** |
 | **Pitch (1 = normal)** | 1 | Playback speed and pitch. Accepts a wired number |
 | **If already playing** | Start again | **Start again** restarts the sound. **Play on top** adds another copy while the first keeps playing |
 
