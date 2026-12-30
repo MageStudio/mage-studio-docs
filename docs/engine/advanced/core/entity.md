@@ -78,6 +78,30 @@ await door.goTo({ x: -2 }, 500);
 All tween methods return Promises, making it easy to sequence animations with `await`.
 :::
 
+#### Movement options
+
+`goTo`, `rotateTo`, `scaleTo` and `fadeTo` take an optional third argument, an options object:
+
+| Option | Description |
+|--------|-------------|
+| `easing` | The motion curve, a function from the `easing` export (for example `easing.FUNCTIONS.Quadratic.InOut`). Defaults to `easing.FUNCTIONS.Linear.None`, a constant speed |
+| `onComplete` | A function called once, after the entity reaches the target |
+
+```javascript
+import { easing } from 'mage-engine';
+
+await door.goTo({ x: -2 }, 500, {
+    easing: easing.FUNCTIONS.Quadratic.InOut,
+    onComplete: () => console.log('door open'),
+});
+
+enemy.scaleTo({ x: 0, y: 0, z: 0 }, 300, {
+    onComplete: () => enemy.dispose(),
+});
+```
+
+An entity runs one movement of each kind at a time: position (`goTo`), rotation (`rotateTo`), scale (`scaleTo`) and opacity (`fadeTo`). A newer movement of the same kind stops the previous one, which stops updating and never calls its `onComplete`. The promise of a stopped movement still resolves, so code that is awaiting it carries on rather than hanging. Movements of different kinds do not affect each other.
+
 ### Parent-Child Relationships
 
 Build complex objects from simpler parts:
@@ -135,7 +159,7 @@ character.addEventListener(ENTITY_EVENTS.ANIMATION.FINISHED, () => {
 | `getPosition()` | Returns current position as Vector3 |
 | `setPosition({ x?, y?, z? })` | Sets position (partial updates ok) |
 | `translate({ x, y, z })` | Moves relative to current position |
-| `goTo(target, time, easing)` | Smoothly animates to position |
+| `goTo(target, time, options)` | Smoothly animates to position. See [Movement options](#movement-options) |
 
 ### Rotation
 
@@ -145,7 +169,7 @@ character.addEventListener(ENTITY_EVENTS.ANIMATION.FINISHED, () => {
 | `setRotation({ x?, y?, z? })` | Sets rotation in radians |
 | `getQuaternion()` | Returns rotation as Quaternion |
 | `setQuaternion({ x?, y?, z?, w? })` | Sets quaternion rotation |
-| `rotateTo(target, time, easing)` | Smoothly animates rotation |
+| `rotateTo(target, time, options)` | Smoothly animates rotation. See [Movement options](#movement-options) |
 
 ### Scale
 
@@ -153,7 +177,7 @@ character.addEventListener(ENTITY_EVENTS.ANIMATION.FINISHED, () => {
 |--------|-------------|
 | `getScale()` | Returns current scale as Vector3 |
 | `setScale({ x?, y?, z? })` | Sets scale (partial updates ok) |
-| `scaleTo(target, time, easing)` | Smoothly animates scale |
+| `scaleTo(target, time, options)` | Smoothly animates scale. See [Movement options](#movement-options) |
 
 ### World vs Local Transforms
 
