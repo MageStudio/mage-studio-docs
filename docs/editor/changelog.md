@@ -8,6 +8,8 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
+- **Transition nodes** — Go To, Rotate To, Scale To and Fade To get a **finished** output that runs an action when the movement ends, and a **Curve** choice: Constant, Ease in, Ease out or Ease in and out. A new movement of the same kind on an entity now stops the previous one
 - **Platformer controller** — the **PlatformerController** starter now forgives late and early jumps, makes lower jumps when you let go early, allows optional air jumps, turns the character to face its movement and plays idle, run and jump animations. It has new fields, an **On** switch and an **Older version** label on copies added earlier, which keep working as before. See [Starter Scripts](/editor/scripting/starter-scripts)
 - **Visual coding — behaviour nodes** — Set Behaviour Enabled switches a starter on or off from another script, and On Jump and On Land run actions when the platformer jumps or lands. They need a copy of PlatformerController added after this release
 - Engine updated to `v4.3.0`, which reports the real grounded state and velocity for player bodies

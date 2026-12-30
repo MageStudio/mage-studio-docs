@@ -10,6 +10,11 @@ Player readings and platformer controls:
 - **Two readings are corrected in every project.** `getPhysicsState("grounded")` on a `PLAYER` body is now `true` only while something is under the player, moving platforms included. Before, it meant "vertical speed under 0.5", which is also true for an instant at the top of a jump. `getLinearVelocity()` on an element with physics now returns the body's real speed from the simulation, not the last speed a script set. Third-person jumping uses the new `grounded`, so a character can no longer jump again at the top of a jump
 - New player body state options `stopAtWalls`, `jumpSetsVelocity` and `jumpCut`, all off unless set, so existing games play as before. See [Physics](/engine/advanced/physics#player-characters)
 
+Entity movements:
+- `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
+- A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
+- The entity page now documents the third argument as an options object; it was listed as `easing`. See [Movement options](/engine/advanced/core/entity#movement-options)
+
 ## patch: `v4.2.2`
 
 Build fix for the physics worker:
