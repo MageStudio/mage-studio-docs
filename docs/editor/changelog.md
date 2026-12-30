@@ -8,6 +8,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Touch buttons** — HUD elements have a **Show on** setting (**Everything**, **Touch devices**, **Not on touch devices**), and elements limited to touch devices are hidden in Preview on a laptop. New **On UI Press**, **On UI Release**, **Is UI Pressed** and **Is Touch Device** nodes work with held buttons, and the platformer controller has **Left button**, **Right button** and **Jump button** fields
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
 - **Starter scripts** — an entity's Scripts inspector has a **Starter scripts** menu with ready-made behaviours: platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, and Simple Collectible
 - **Script fields** — each attached script can expose fields that you edit per entity in the inspector, under the script
@@ -17,7 +18,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **Starter library blocks** — Clamp Rotation, Lerp Between and Distance Check are added to the block library, library block descriptions show in the palette, and library blocks appear in palette search
 - **Entity tags** — add and remove tags in the inspector
 - A 404 page for unknown project and level addresses
-- Engine updated to `v4.2.2`
+- Engine updated to `v4.3.0`
 
 ## November 2026
 
