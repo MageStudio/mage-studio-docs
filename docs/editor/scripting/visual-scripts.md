@@ -117,9 +117,19 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Enable / Disable Physics** | Turn the physics body on or off at runtime |
 | **Set / Get Linear Velocity** | Control linear movement speed |
 | **Set / Get Angular Velocity** | Control rotational speed |
-| **Get Physics State** | Read the body's simulation state |
+| **Get Physics State** | Read the body's simulation state. The `grounded` output is a yes/no value, so it connects to **Branch** |
 | **On Collision** | Fires when the entity collides |
 | **Set Physics Position / Rotation** | Teleport the physics body |
+
+### Starter Behaviour Nodes
+
+These nodes work with the [PlatformerController starter](/editor/scripting/starter-scripts). They need a copy of the starter added after they were introduced: a copy marked **Older version** ignores them, and the editor logs one console warning naming the entity.
+
+| Node | Description |
+|------|-------------|
+| **Set Behaviour Enabled** | Switches a starter on or off for an entity. Pick the starter in the dropdown and connect the entity; **on** is a checkbox or a connected yes/no value. While it is off the player ignores keys and buttons and stops moving sideways, but gravity still applies |
+| **On Jump** | Runs its actions once each time the entity's PlatformerController jumps |
+| **On Land** | Runs its actions once each time the entity's PlatformerController lands |
 
 ### Controls Nodes
 

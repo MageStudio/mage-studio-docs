@@ -4,7 +4,13 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 # Changelog
 
-## patch: `v4.2.2` **Latest**
+## minor: `v4.3.0` **Latest**
+
+Player readings and platformer controls:
+- **Two readings are corrected in every project.** `getPhysicsState("grounded")` on a `PLAYER` body is now `true` only while something is under the player, moving platforms included. Before, it meant "vertical speed under 0.5", which is also true for an instant at the top of a jump. `getLinearVelocity()` on an element with physics now returns the body's real speed from the simulation, not the last speed a script set. Third-person jumping uses the new `grounded`, so a character can no longer jump again at the top of a jump
+- New player body state options `stopAtWalls`, `jumpSetsVelocity` and `jumpCut`, all off unless set, so existing games play as before. See [Physics](/engine/advanced/physics#player-characters)
+
+## patch: `v4.2.2`
 
 Build fix for the physics worker:
 - `dist/mage.js` published in `v4.2.0` and `v4.2.1` still contained an unresolved `worker:` import, which broke bundlers that consume the package. The physics worker is bundled into `dist/mage.js` again; upgrade from those two versions
