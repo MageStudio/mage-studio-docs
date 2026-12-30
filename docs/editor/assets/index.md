@@ -39,9 +39,21 @@ Once uploaded, assets can be used in several ways:
 - **Audio** — Attach to audio entities in the scene
 - **Scripts** — Attach to entities or levels via the inspector
 
+## Built-in Library
+
+Every project includes a small set of ready-made **library** assets, so you can build a scene before you upload anything: models, images and audio. Library assets carry a **Library** badge in the assets panel.
+
+- **Read-only** — library assets have no **Delete** option, and you can't change them.
+- **Free of storage** — they don't count toward your project's storage.
+- **Used like uploads** — drag a library model into the viewport to place it, just as you would an uploaded model. Library images and audio work the same way as your own.
+- **Collision** — open a library model's **Collision** tab to [generate collision](#collision-decomposition) for it. The generated variants belong to your project and are not part of the library.
+- **Licence and credit** — each library asset's **Metadata** card shows its licence and credit.
+
+The current library is the Mage low-poly house and garden pack: trees, bushes, walls, floors, a roof, a door, a window, furniture and a fireplace, plus preview images and two ambient audio loops. It is released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), so no attribution is required, including in published games.
+
 ## Deleting Assets
 
-Right-click an asset tile and choose **Delete**, then confirm. The asset and its stored file are removed, along with any collision variants generated for it.
+Right-click an asset tile and choose **Delete**, then confirm. The asset and its stored file are removed, along with any collision variants generated for it. [Library assets](#built-in-library) can't be deleted.
 
 An asset that's still in use can't be deleted. The editor lists what is using it, such as scene elements that reference it or another asset that depends on it (for example, a model that uses it as a texture). Remove those references first, then delete again.
 

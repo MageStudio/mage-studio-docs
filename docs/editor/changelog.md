@@ -8,6 +8,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Built-in asset library** — every project includes a small set of library models, images and audio marked with a **Library** badge. They are read-only, can't be deleted and don't count toward storage. Drag a library model into the viewport, generate collision for it, and find its licence and credit in the Metadata card
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
 - **Starter scripts** — an entity's Scripts inspector has a **Starter scripts** menu with ready-made behaviours: platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, and Simple Collectible
 - **Script fields** — each attached script can expose fields that you edit per entity in the inspector, under the script
