@@ -214,6 +214,46 @@ const control = await Controls.setThirdPersonControls({
 });
 ```
 
+#### What the engine reports
+
+Two readings come straight from the simulation (corrected in `v4.3.0`, for every project):
+
+- `getPhysicsState("grounded")` is `true` only while the player's capsule touches something below it, such as a floor or a moving platform. It is `false` in the air, including at the top of a jump, and for the step right after a jump starts.
+- `getLinearVelocity()` returns the body's real speed, updated on every physics step. It no longer returns the last speed set with `setLinearVelocity()`.
+
+```javascript
+if (character.getPhysicsState("grounded")) {
+    // standing on something
+}
+
+const { y } = character.getLinearVelocity(); // real vertical speed
+```
+
+#### Player state options
+
+A script that drives a `PLAYER` body itself sends these options with `Physics.updateBodyState(element, state)`. All are off unless set.
+
+| Option | Description |
+|--------|-------------|
+| `stopAtWalls` | While the player touches a wall in the direction it pushes, the sideways speed into that wall is dropped, so the player falls at the normal rate instead of being held up by friction. Walking along a wall and low steps are not affected |
+| `jumpSetsVelocity` | A jump sets the vertical speed to `jumpSpeed` instead of adding an impulse, so the jump has the same height whether the player was rising, standing or falling |
+| `jumpCut` | Cuts the rising speed once, for a lower jump when the button is let go early. Give a number (the factor applied to a rising speed) or `{ above, factor }`, which cuts only when the rising speed is over `above`. For example `{ above: 4, factor: 0.45 }` leaves 45% of the rising speed. The request is kept until the next physics step and then cleared |
+
+```javascript
+Physics.updateBodyState(character, {
+    movement: { right: true },
+    cameraDirection: { x: 1, y: 0, z: 0 },
+    speed: 6.5,
+    jump: true,
+    jumpSpeed: 13,
+    stopAtWalls: true,
+    jumpSetsVelocity: true,
+});
+
+// later, when the jump button is released
+Physics.updateBodyState(character, { jumpCut: { above: 4, factor: 0.45 } });
+```
+
 ---
 
 ## Physics Properties
