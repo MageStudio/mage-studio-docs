@@ -8,6 +8,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Touch buttons** — HUD elements have a **Show on** setting (**Everything**, **Touch devices**, **Not on touch devices**), and elements limited to touch devices are hidden in Preview on a laptop. New **On UI Press**, **On UI Release**, **Is UI Pressed** and **Is Touch Device** nodes work with held buttons, and the platformer controller has **Left button**, **Right button** and **Jump button** fields
 - **Burst effect** — a new **Burst** element under FX: short bursts of coloured pieces with Colour, Amount, Force, Fall, Lifetime and Size settings and a **Play** button to preview it while editing. Needs engine `v4.3.0`
 - **Particle nodes** — a new **Particles** category in visual coding with **Play Particles** (effect, optional position) and **Stop Particles**. See [Visual Scripts](/editor/scripting/visual-scripts#particle-nodes)
 - **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
@@ -21,7 +22,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **Starter library blocks** — Clamp Rotation, Lerp Between and Distance Check are added to the block library, library block descriptions show in the palette, and library blocks appear in palette search
 - **Entity tags** — add and remove tags in the inspector
 - A 404 page for unknown project and level addresses
-- Engine updated to `v4.2.2`
+- Engine updated to `v4.3.0`
 
 ## November 2026
 
