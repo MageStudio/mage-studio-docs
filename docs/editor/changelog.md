@@ -8,6 +8,7 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Built-in asset library** — every project includes a small set of library models, images and audio marked with a **Library** badge. They are read-only, can't be deleted and don't count toward storage. Drag a library model into the viewport, generate collision for it, and find its licence and credit in the Metadata card
 - **Touch buttons** — HUD elements have a **Show on** setting (**Everything**, **Touch devices**, **Not on touch devices**), and elements limited to touch devices are hidden in Preview on a laptop. New **On UI Press**, **On UI Release**, **Is UI Pressed** and **Is Touch Device** nodes work with held buttons, and the platformer controller has **Left button**, **Right button** and **Jump button** fields
 - **Burst effect** — a new **Burst** element under FX: short bursts of coloured pieces with Colour, Amount, Force, Fall, Lifetime and Size settings and a **Play** button to preview it while editing. Needs engine `v4.3.0`
 - **Particle nodes** — a new **Particles** category in visual coding with **Play Particles** (effect, optional position) and **Stop Particles**. See [Visual Scripts](/editor/scripting/visual-scripts#particle-nodes)
