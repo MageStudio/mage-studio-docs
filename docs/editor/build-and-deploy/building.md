@@ -1,3 +1,7 @@
+---
+description: "Build compiles your editor project into a standalone game bundle. See what a build does, how to start one and how build history works."
+---
+
 # Building
 
 Building compiles your project into a standalone game bundle that can be deployed and played in a browser.
@@ -20,7 +24,7 @@ When you trigger a build, the following steps happen:
 
 ## Build History
 
-Each project maintains a history of builds. When deploying, you can select which build to share — you're not limited to the latest one.
+Each project maintains a history of builds. When deploying, you can select which build to publish — you're not limited to the latest one.
 
 ::: tip
 Builds are processed asynchronously by the mage-studio-builder service. You can continue editing while a build runs in the background.

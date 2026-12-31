@@ -207,9 +207,13 @@ For a better description of the `options` object, have a look at the Physics pag
 
 #### setLinearVelocity(velocity: Object) / getLinearVelocity()
 
+`getLinearVelocity()` returns the body's real speed from the physics simulation, not the last value passed to `setLinearVelocity()` (changed in `v4.3.0`).
+
 #### setAngularVelocity(velocity: Object) / getAngularVelocity()
 
 #### getPhysicsState(key?: string)
+
+For a `PLAYER` body, `getPhysicsState("grounded")` is `true` only while something is under the player, moving platforms included (changed in `v4.3.0`). See [Physics](/engine/advanced/physics#player-characters) for the options `stopAtWalls`, `jumpSetsVelocity` and `jumpCut`.
 
 #### setColliders(vectors: array, options: array)
 

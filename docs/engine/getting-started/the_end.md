@@ -101,7 +101,7 @@ Now you have all the tools to start your own journey making a game! This documen
 
 **How to keep in touch?**
 
-Join the discord server [here](https://discord.gg/YvyMRcvd77): It's the best way to keep an eye on development, raise issues and see what I'm currently working on!
+Join the discord server [here](https://discord.gg/NR5ZDGFG5j): It's the best way to keep an eye on development, raise issues and see what I'm currently working on!
 
 Explore the [repository](https://github.com/MageStudio/Mage) on github.
 

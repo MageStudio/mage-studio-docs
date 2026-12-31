@@ -1,3 +1,7 @@
+---
+description: "Download your Mage Studio game as a .zip and host it yourself on itch.io, Netlify, GitHub Pages or your own server, including the itch.io limits."
+---
+
 # Downloading your game
 
 Instead of deploying to a Mage Studio URL, you can download your game as a .zip and host it yourself, on itch.io, Netlify, GitHub Pages or your own server.
@@ -5,7 +9,7 @@ Instead of deploying to a Mage Studio URL, you can download your game as a .zip 
 ## Exporting a zip
 
 1. Make sure you have a successful build (see [Building](/editor/build-and-deploy/building)). If you have none, the tab offers a **Build now** button.
-2. Click **Share** in the top toolbar and open the **Download** tab.
+2. Click **Publish** in the top toolbar and open the **Download** tab.
 3. Select the **build** to export. You can pick any successful build, not just the latest.
 4. Choose a **start level**. This is the level that loads first when a player opens `index.html`.
 5. Check the **What's inside** summary, then click **Download**.
@@ -30,7 +34,7 @@ The zip is built the same way every time: exporting the same build, start level 
 
 ## Hosting the zip
 
-Unzip the file and serve the folder over http. Opening `index.html` straight from disk (a `file://` address) may not load, because browsers block some of the requests the game makes.
+Unzip the file and serve the folder over http. Opening `index.html` straight from disk (a `file://` address) does not work, because browsers block the scripts the game loads.
 
 For a quick local test, run any static file server in the unzipped folder, for example:
 

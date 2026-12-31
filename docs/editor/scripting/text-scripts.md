@@ -1,3 +1,7 @@
+---
+description: "Write game logic in JavaScript with the editor's built-in code editor. Scripts extend the engine's BaseScript class and attach to entities."
+---
+
 # Text Scripts
 
 Text scripts let you write game logic in JavaScript using a built-in code editor. Scripts extend the Mage Engine's `BaseScript` class and are attached to entities to control their behavior.
@@ -50,6 +54,38 @@ export default class MyScript extends BaseScript {
 | `start(entity)` | Called once when the script is initialized. Receives the entity the script is attached to |
 | `update(dt)` | Called every frame. `dt` is the delta time in seconds since the last frame |
 | `onDispose()` | Called when the script or its entity is disposed |
+
+## Trigger Events
+
+An entity with **Trigger** turned on in its [Physics tab](/editor/inspector/physics#triggers) dispatches an event when something enters it and another when something leaves. This is the code version of the On Enter and On Leave nodes:
+
+```javascript
+import { BaseScript, PHYSICS_EVENTS } from 'mage-engine';
+
+export default class Checkpoint extends BaseScript {
+    start(entity) {
+        this.entity = entity;
+
+        this.onEnter = ({ data }) => {
+            // data.other is the entity that came in (null if it was destroyed)
+            if (data.other && data.other.hasTag('player')) {
+                console.log('checkpoint reached');
+            }
+        };
+        this.onLeave = ({ data }) => console.log('left', data.otherUuid);
+
+        entity.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER, this.onEnter);
+        entity.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.LEAVE, this.onLeave);
+    }
+
+    onDispose() {
+        this.entity.removeEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER, this.onEnter);
+        this.entity.removeEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.LEAVE, this.onLeave);
+    }
+}
+```
+
+`entity.isTrigger()` tells you whether the entity is a trigger. See [Triggers](/engine/advanced/physics#triggers) in the engine docs for what counts as entering and leaving.
 
 ## Attaching Scripts to Entities
 

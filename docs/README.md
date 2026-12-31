@@ -9,7 +9,7 @@ Support for 2D is currently limited.
 Explore the documentation and find out what you can build!
 
 ::: tip
-[Join the Discord Server](https://discord.gg/YvyMRcvd77)! It's the best way to get in touch with me, raise issues, talk about the development and see upcoming projects.
+[Join the Discord Server](https://discord.gg/NR5ZDGFG5j)! It's the best way to get in touch with me, raise issues, talk about the development and see upcoming projects.
 :::
 
 ## Engine

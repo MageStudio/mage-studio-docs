@@ -1,16 +1,20 @@
 ---
 layout: home
+description: "Mage Studio is a 3D game editor that runs in your browser. Start with the editor quick start, or use Mage Engine, the JavaScript library behind it."
 hero:
   name: Mage Studio
   text: Create 3D Games & Applications
   tagline: Mage Studio includes the Engine and the Editor. Explore the documentation and find out what you can build!
   actions:
     - theme: brand
-      text: Get Started
+      text: Editor quick start
+      link: /editor/getting-started/quick-start
+    - theme: alt
+      text: Engine docs
       link: /engine/getting-started/installing-mage-engine
     - theme: alt
-      text: View on GitHub
-      link: https://github.com/MageStudio/Mage
+      text: Open the editor
+      link: https://editor.mage.studio
 
 features:
   - icon: 🎮
@@ -20,13 +24,13 @@ features:
     linkText: Explore Engine Docs
   - icon: 🎨
     title: Editor
-    details: Visual editor for building and designing 3D scenes. Currently under heavy development.
+    details: A browser-based 3D game editor. It is in alpha and usable today. Build a scene, script it and publish a game from your browser.
     link: /editor/
     linkText: Explore Editor Docs
   - icon: 💬
     title: Community
     details: Join our Discord server to get in touch, raise issues, and see upcoming projects.
-    link: https://discord.gg/YvyMRcvd77
+    link: https://discord.gg/NR5ZDGFG5j
     linkText: Join Discord
 ---
 
@@ -45,4 +49,7 @@ Support for 2D is currently limited.
 
 ### Editor
 
+- [Quick start](/editor/getting-started/quick-start)
+- [Open the editor](https://editor.mage.studio)
+- [Mage Studio website](https://mage.studio)
 - [GitHub Repository](https://github.com/MageStudio/Mage-Studio)

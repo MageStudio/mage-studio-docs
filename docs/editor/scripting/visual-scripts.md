@@ -1,3 +1,7 @@
+---
+description: "Build game logic in the editor by connecting nodes, with no code needed. Visual scripts compile to JavaScript when you build your project."
+---
+
 # Visual Scripts
 
 Visual scripts let you build game logic using a node-based editor — no code required. You connect nodes together to define behaviors, reactions to events, and game flow. Behind the scenes, visual scripts are compiled to JavaScript.
@@ -84,6 +88,57 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Go To / Rotate To / Scale To** | Smoothly animate to a target value |
 | **Fade To** | Smoothly animate opacity |
 
+Each transition node has a **Curve** choice and a **finished** output:
+
+| Curve | Movement |
+|-------|----------|
+| **Constant** | Steady speed from start to end. This is the default, and it looks the same as it did before Curve existed |
+| **Ease in** | Starts slowly and speeds up |
+| **Ease out** | Starts fast and slows down at the end |
+| **Ease in and out** | Slow at both ends, fastest in the middle |
+
+The **finished** output runs the Action it is connected to once the movement has reached its target. For example, to shrink an entity and then remove it, connect **Scale To**'s `finished` output to an Action that contains **Destroy Entity**. The entity is destroyed only after it has finished shrinking.
+
+A new movement of the same kind on the same entity stops the one before it: starting a second **Go To** while the first is still moving replaces it instead of fighting it. Go To, Rotate To, Scale To and Fade To count as four different kinds, so a Go To and a Scale To can run together. The `finished` output of a movement that was stopped this way does not run, and neither does the output of a movement whose entity was destroyed.
+
+::: tip
+Curve and `finished` need engine `v4.3.0` or newer, the version Mage Studio uses. Graphs saved before these options existed keep working as they did.
+:::
+
+### Time Nodes
+
+The **Time** category of the palette holds three nodes for scripts that need to wait, repeat or limit how often something happens. They work in entity scripts and in level scripts. Every **Seconds** field takes a typed number, or a number node wired into it.
+
+| Node | Inputs | What it does |
+|------|--------|--------------|
+| **Wait** | Seconds | Runs the connected Action once, that many seconds after it is triggered. Triggering it again while it is waiting starts the wait over |
+| **Every** | Seconds, Start after, On | Runs the connected Action over and over, once every `Seconds`. It starts counting when the script starts |
+| **Cooldown** | Seconds | Lets the first trigger through and ignores every other trigger until `Seconds` have passed |
+
+**Every** has two extra inputs. **Start after** is the time before the first run: leave it empty and the first run comes after one full interval. For example, Every 2 with Start after 1 runs at about 1, 3 and 5 seconds. The optional **On** input takes a true or false value: false stops the timer, and true starts it again from the beginning.
+
+#### Triggering Wait and Cooldown
+
+**Wait** and **Cooldown** need something to trigger them. There are two ways:
+
+- **A wired trigger.** Connect an event node, a Branch or another node's Action output to the node's `trigger` input. Only that wire triggers it.
+- **Running with an Action.** Put the node inside an Action node and leave its `trigger` input unconnected. It is triggered each time that Action runs.
+
+A Wait or Cooldown that sits outside any Action and has no wire on `trigger` is never triggered.
+
+For example, Wait 0.65 after an On Collision event runs its Action about 0.65 seconds after each collision. Cooldown 1 after a key press runs its Action once even if the key is pressed five times in half a second, and runs it again for the first press after that second is over.
+
+#### Pausing, destroying and restarting
+
+- Time nodes follow game time. While the game is paused they stop counting, and when it resumes they go on from where they were. A Wait of 1 second that is paused for 3 seconds still runs 1 second of play time after its trigger.
+- When the entity that owns the script is destroyed, or the level is restarted or left, its time nodes are dropped. A pending Wait or Every never runs late, and nothing is reported as an error.
+
+#### Zero or negative seconds
+
+- **Wait** runs its Action on the next frame.
+- **Every** runs its Action once per frame.
+- **Cooldown** never blocks: every trigger goes through.
+
 ### Material Nodes
 
 | Node | Description |
@@ -113,9 +168,43 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Enable / Disable Physics** | Turn the physics body on or off at runtime |
 | **Set / Get Linear Velocity** | Control linear movement speed |
 | **Set / Get Angular Velocity** | Control rotational speed |
-| **Get Physics State** | Read the body's simulation state |
+| **Get Physics State** | Read the body's simulation state. The `grounded` output is a yes/no value, so it connects to **Branch** |
 | **On Collision** | Fires when the entity collides |
+| **On Enter** | Runs once when something enters the entity's trigger |
+| **On Leave** | Runs once when something leaves the entity's trigger |
 | **Set Physics Position / Rotation** | Teleport the physics body |
+
+#### On Enter and On Leave
+
+Both nodes take an **entity** input, which must have **Trigger** turned on in its [Physics tab](/editor/inspector/physics#triggers). If it doesn't, the node shows a warning, "This entity has no trigger".
+
+- **Only tag** (optional) limits the node to visitors that have that tag. Leave it empty to react to anything. On Leave also reacts to a visitor that had the tag when it entered, even if it was destroyed or lost the tag inside.
+- The **action** output runs once per visitor.
+- The **other** output holds the entity that entered or left. It is empty when that entity was destroyed.
+
+Use **other** to act on the visitor, for example to hurt the player who walked into a trap. A thing destroyed or disabled inside a trigger counts as leaving, and a trigger that is disabled makes everything inside leave. **Disable Physics** removes only the entity's physics body; the entity stays in the scene.
+
+### Starter Behaviour Nodes
+
+These nodes work with the [PlatformerController starter](/editor/scripting/starter-scripts). They need a copy of the starter added after they were introduced: a copy marked **Older version** ignores them, and the editor logs one console warning naming the entity.
+
+| Node | Description |
+|------|-------------|
+| **Set Behaviour Enabled** | Switches a starter on or off for an entity. Pick the starter in the dropdown and connect the entity; **on** is a checkbox or a connected yes/no value. While it is off the player ignores keys and buttons and stops moving sideways, but gravity still applies |
+| **On Jump** | Runs its actions once each time the entity's PlatformerController jumps |
+| **On Land** | Runs its actions once each time the entity's PlatformerController lands |
+
+### Lives Nodes
+
+These nodes work with the [Lives, Hurts and Checkpoint starters](/editor/scripting/starter-scripts#lives-hurts-and-checkpoint). Each takes an **entity** input that must have the Lives starter. In an entity script, leaving it empty uses the script's own entity. A level script has no entity of its own, so connect one. An entity without Lives logs one warning in the console.
+
+| Node | Inputs | Outputs | Description |
+|------|--------|---------|-------------|
+| **Hurt** | **entity**, **amount** (number, default `1`; also a field on the node, **Lives taken**) | none | Takes lives from the entity. It does nothing during the entity's pause or safe time |
+| **Restore Lives** | **entity** | none | Fills the lives, forgets the checkpoints and takes the entity back to its start |
+| **On Hurt** | **entity** | **action**, **livesLeft** (number), **other** (entity) | Runs each time the entity loses lives. **other** is what hurt it, and is empty when there is no other entity |
+| **On Out Of Lives** | **entity** | **action** | Runs when the entity loses its last life |
+| **On Checkpoint** | **entity** | **action**, **checkpoint** (entity) | Runs when the place the entity returns to changes. **checkpoint** is the checkpoint entity |
 
 ### Controls Nodes
 
@@ -132,6 +221,34 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Play / Stop / Pause Sound** | Control audio playback |
 | **Set Volume** | Adjust audio volume |
 
+### Particle Nodes
+
+The **Particles** category plays and stops a particle effect, such as Burst, Fire or Rain. Both nodes are available in level and entity scripts.
+
+| Node | Inputs | Description |
+|------|--------|-------------|
+| **Play Particles** | **effect**, **position** (optional) | Plays the effect. With a position connected, it plays there; without one, it plays where the effect is placed |
+| **Stop Particles** | **effect** | Stops the effect. Pieces already in the air finish |
+
+Connect an effect entity (an **Entity**, **Find Entity By Name** or similar node) to **effect**. A **position** is a world position, such as the **position** output of **Get Position**. If you wire an entity that is not a particle effect, the node shows a warning: "*name* isn't a particle effect. Connect one, such as Burst or Fire."
+
+With a position, a Burst plays there without moving the placed effect. Effects that run on, such as Fire and Rain, start there and run until **Stop Particles**; playing one again moves it.
+
+::: tip Waiting for Play Particles
+An effect that should wait for **Play Particles** needs both **Auto Emit** and **Emit in Editor** off. Burst has only **Auto Emit**, which is off by default.
+:::
+
+#### Example: a burst when a coin is collected
+
+On the coin's script, add a Burst to the level and name it, for example `CoinBurst`:
+
+1. **On Collision** (or your own pickup event) starts the flow.
+2. **Self** goes into **Get Position**.
+3. **Find Entity By Name** with `CoinBurst` goes into the **effect** input of **Play Particles**, and **Get Position**'s **position** output goes into its **position** input.
+4. Then **Destroy Entity** on **Self** removes the coin.
+
+The burst plays where the coin was, and keeps playing after the coin is gone.
+
 ### Light Nodes
 
 | Node | Description |
@@ -147,6 +264,45 @@ The **By Key** nodes take the axis as a `key` input (a string like `"y"`) instea
 | **Set Camera Position** | Move the camera |
 | **Set Camera Look At** | Point the camera at a target |
 | **Set Orbit Enabled** | Enable/disable orbit controls |
+
+### UI Nodes
+
+UI nodes work with the widgets of the HUD: labels, buttons and text inputs. Start with **Get UI Element**, which finds a widget by its name, and wire its `element` output into the other nodes.
+
+| Node | Description |
+|------|-------------|
+| **Get UI Element** | Finds a HUD widget by name |
+| **On UI Click / Change / Submit** | Fires when a button is clicked, or when a text input changes or is submitted with Enter |
+| **On UI Press** | Fires when a button goes down, before the finger or mouse button comes back up |
+| **On UI Release** | Fires when a button that was pressed is let go |
+| **Is UI Pressed** | A true/false value: is the button held right now? Read it from an update or an action |
+| **Is Touch Device** | A true/false value: is the player's main pointer a finger? |
+| **Set UI Text / Value / Visible / Style** | Changes a widget's text, value, visibility or style |
+| **Get UI Text** | Reads a widget's text |
+
+**On UI Press, On UI Release and Is UI Pressed** are for controls that act while a button is held, such as hold to run.
+
+- **When release runs.** On UI Release runs once per press, when the last finger or mouse button comes off. It also runs when the finger slides off the button, when the touch is cancelled, when the button is hidden, and when the window loses focus, so nothing stays stuck. Pressing Enter or Space on a focused button counts as a press, and letting go as a release.
+- **Two buttons at once.** Each button tracks its own touches, so two buttons can be held together with two fingers. Two fingers on the same button count as one press, and release runs when the second one lifts.
+- **A new press needs a new touch.** If a finger slides off a button and back on, the button is not pressed again. Lift the finger and touch the button again.
+- **Text inputs aren't supported.** On UI Press, On UI Release and Is UI Pressed do nothing on a text input. Use On UI Change or On UI Submit instead.
+- **Click still works.** On UI Click behaves as before, including on a button that also uses press and release.
+- **Paused games.** Like On UI Click, press and release keep running while the game is paused, so pause menus can use them.
+- **Holding is safe on phones.** A button that uses press or release doesn't select text, open a context menu, or scroll or zoom the page while it is held.
+
+**Is Touch Device** is true when the main pointer is a finger. A laptop with a touchscreen, where the main pointer is still the mouse, is not a touch device.
+
+#### Touch buttons
+
+This walkthrough adds on-screen controls for a platformer that appear only on phones and tablets.
+
+1. Add three **Button** widgets from the **Add** menu and name them, for example, `left`, `right` and `jump`. Drag them into place in the viewport.
+2. Select each button and, in the inspector, set **Show on** to **Touch devices**. The options are **Everything** (the default), **Touch devices** and **Not on touch devices**.
+3. Select the entity that uses the **PlatformerController** starter script (add it from the **Starter scripts** menu in the entity's Scripts inspector) and, in the controller's fields, pick your buttons in **Left button**, **Right button** and **Jump button**.
+
+The player now runs left and right while a finger holds the matching button, and jumps when the jump button goes down. Letting go of the jump button early gives a short hop. While the game is paused the controller ignores the buttons and forgets what was held, and a controller that is switched off ignores them too.
+
+The buttons stay visible in the editor, each with a small label such as **Touch only**, so you can place them. In the [preview](/editor/scene/preview#touch-only-elements) on a laptop they are hidden.
 
 ### Variable Nodes
 

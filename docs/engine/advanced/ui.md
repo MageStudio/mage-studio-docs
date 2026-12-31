@@ -64,6 +64,52 @@ window.addEventListener('load', () => {
 
 This is what you need to know to get started. For more detailed informations, you can follow the guide on how to connect your component to the Redux store [here](/engine/advanced/state_management.md).
 
+## HUD buttons
+
+Besides Inferno, Mage has a built-in HUD: a layer of labels, buttons and text inputs drawn over the game, created with the `UI` export. This section covers holding a button down and showing widgets by device. For the rest of the HUD API, see the [changelog](/engine/changelog).
+
+### Press and release
+
+A button reports `click` when the finger or mouse button comes back up. For controls that act while held, listen to `press` and `release`, or ask `isPressed()`:
+
+- `button.on("press", fn)` runs when the button goes down.
+- `button.on("release", fn)` runs once when the last finger or mouse button comes off. It also runs when the pointer leaves the button, the touch is cancelled, the button is hidden or removed, the page becomes hidden, or the window loses focus.
+- `button.isPressed()` returns `true` while the button is held.
+- `button.off("press", fn)` and `button.off("release", fn)` remove a listener.
+
+Mouse and touch behave the same. Enter or Space on a focused button counts as a press. Two buttons can be held at once, one per finger. A pointer that slides off a button and back on does not press it again; it needs a new touch. Listeners run even if the game is paused, and `click` is unchanged.
+
+Text inputs have no press and release: `on("press")` and `on("release")` throw an error on an input, and `isPressed()` always returns `false`. The first time a button uses press, release or `isPressed()`, the engine stops it from selecting text, opening a context menu or scrolling and zooming the page while it is held.
+
+### Showing widgets by device
+
+A widget definition accepts `showOn`:
+
+| Value | The widget shows |
+|-------|------------------|
+| `"all"` (default) | Everywhere |
+| `"touch"` | Only on touch devices |
+| `"no-touch"` | Only when the device is not a touch device |
+
+An unknown value logs a warning and falls back to `"all"`. `show()` and `hide()` still work, but `show()` can't reveal a widget that `showOn` excludes. `UI.isTouchDevice()` returns `true` when the main pointer is a finger (`(pointer: coarse)`); it is read when called, and a laptop with a touchscreen returns `false`.
+
+### Example
+
+```js
+import { UI } from "mage-engine";
+
+UI.create({ name: "run", type: "button", text: ">", anchor: "bottom-right", showOn: "touch" });
+
+const run = UI.get("run");
+let running = false;
+
+run.on("press", () => { running = true; });
+run.on("release", () => { running = false; });
+
+// Later, for example in a level's update: run.isPressed() is true while held.
+console.log(UI.isTouchDevice(), run.isPressed(), running);
+```
+
 ## Loading screens
 
 When loading a level, you are responsible to render a loading screen. You can use your existing UI structure for this purpose.

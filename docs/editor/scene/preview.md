@@ -1,3 +1,7 @@
+---
+description: "Play your game inside the editor without building or deploying. The preview runs the real engine, so physics, scripts and controls match the game."
+---
+
 # Game Preview
 
 The game preview lets you play your game directly inside the editor — no build or deployment required. The preview runs the real engine bundle in a sandboxed frame, so **physics, scripts, and controls behave exactly as in the published game**.
@@ -18,6 +22,14 @@ While the preview is running, the viewport border is tinted to reflect the state
 ## Input
 
 Keyboard and mouse input is forwarded into the preview automatically: the preview frame is focused when the game starts, and pointer lock is supported for first- and third-person controls. Focus returns to the editor when the preview stops.
+
+## Touch-only elements
+
+HUD elements whose **Show on** is set to **Touch devices** are hidden in the preview when you work on a laptop or desktop, because the preview follows the same rule as the published game: a touch device is one whose main pointer is a finger. The inspector reminds you of this when you choose **Touch devices**. Elements set to **Not on touch devices** show in the preview as usual.
+
+In the editor viewport these elements stay visible, with a small **Touch only** or **Not on touch** label, so you can still place them.
+
+To see touch-only elements running, open your game on a phone or tablet through **Publish** (the **Play online** tab).
 
 ## Console
 

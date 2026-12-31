@@ -1,3 +1,7 @@
+---
+description: "Add shapes, models, lights and other entities to a scene from the Add menu in the editor toolbar, or by dragging assets into the viewport."
+---
+
 # Adding Elements
 
 You can add new entities to your scene using the **Add** menu in the floating toolbar or by dragging assets from the assets panel into the viewport.
@@ -48,6 +52,7 @@ Particle effects and scenery:
 | Element | Description |
 |---------|-------------|
 | **Fire / Explosion / Trail / Rain / Snow / Fountain** | Particle emitters, fully configurable in the inspector |
+| **Burst** | A short burst of coloured pieces, played on demand, for pickups and hits. Has its own, smaller set of settings |
 | **Sky** | Procedural sky |
 | **Skybox** | Cube-mapped sky |
 | **Water** | Animated water surface |

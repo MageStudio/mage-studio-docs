@@ -1,3 +1,7 @@
+---
+description: "Self-host a Mage Engine project: make a production build, host the files on any static server over HTTPS, and avoid common deployment pitfalls."
+---
+
 # Deploying Your Application
 
 This guide covers how to deploy your Mage application to production environments.

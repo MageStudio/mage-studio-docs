@@ -1,3 +1,7 @@
+---
+description: "Create your first Mage Engine Level, the class that holds a scene, and wire it into your project's entry point to render something on screen."
+---
+
 # Creating your first level
 
 In the `index.js` file we imported a Level that doesn't exist yet. Let's create one.
