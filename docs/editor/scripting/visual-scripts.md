@@ -168,7 +168,7 @@ For example, Wait 0.65 after an On Collision event runs its Action about 0.65 se
 | **Enable / Disable Physics** | Turn the physics body on or off at runtime |
 | **Set / Get Linear Velocity** | Control linear movement speed |
 | **Set / Get Angular Velocity** | Control rotational speed |
-| **Get Physics State** | Read the body's simulation state |
+| **Get Physics State** | Read the body's simulation state. The `grounded` output is a yes/no value, so it connects to **Branch** |
 | **On Collision** | Fires when the entity collides |
 | **On Enter** | Runs once when something enters the entity's trigger |
 | **On Leave** | Runs once when something leaves the entity's trigger |
@@ -183,6 +183,16 @@ Both nodes take an **entity** input, which must have **Trigger** turned on in it
 - The **other** output holds the entity that entered or left. It is empty when that entity was destroyed.
 
 Use **other** to act on the visitor, for example to hurt the player who walked into a trap. A thing destroyed or disabled inside a trigger counts as leaving, and a trigger that is disabled makes everything inside leave. **Disable Physics** removes only the entity's physics body; the entity stays in the scene.
+
+### Starter Behaviour Nodes
+
+These nodes work with the [PlatformerController starter](/editor/scripting/starter-scripts). They need a copy of the starter added after they were introduced: a copy marked **Older version** ignores them, and the editor logs one console warning naming the entity.
+
+| Node | Description |
+|------|-------------|
+| **Set Behaviour Enabled** | Switches a starter on or off for an entity. Pick the starter in the dropdown and connect the entity; **on** is a checkbox or a connected yes/no value. While it is off the player ignores keys and buttons and stops moving sideways, but gravity still applies |
+| **On Jump** | Runs its actions once each time the entity's PlatformerController jumps |
+| **On Land** | Runs its actions once each time the entity's PlatformerController lands |
 
 ### Controls Nodes
 

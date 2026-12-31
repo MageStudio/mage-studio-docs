@@ -498,6 +498,10 @@ export default defineConfig({
               text: "Visual Scripts",
               link: "/editor/scripting/visual-scripts",
             },
+            {
+              text: "Starter Scripts",
+              link: "/editor/scripting/starter-scripts",
+            },
           ],
         },
         {

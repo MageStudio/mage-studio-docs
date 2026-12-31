@@ -14,6 +14,9 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **Particle nodes** — a new **Particles** category in visual coding with **Play Particles** (effect, optional position) and **Stop Particles**. See [Visual Scripts](/editor/scripting/visual-scripts#particle-nodes)
 - **Time nodes** — a new **Time** category in visual coding with **Wait**, **Every** and **Cooldown**, to run an action later, on a repeat, or at most once per interval. They follow game time and stop while the game is paused. See [Visual Scripts](/editor/scripting/visual-scripts#time-nodes)
 - **Transition nodes** — Go To, Rotate To, Scale To and Fade To get a **finished** output that runs an action when the movement ends, and a **Curve** choice: Constant, Ease in, Ease out or Ease in and out. A new movement of the same kind on an entity now stops the previous one
+- **Platformer controller** — the **PlatformerController** starter now forgives late and early jumps, makes lower jumps when you let go early, allows optional air jumps, turns the character to face its movement and plays idle, run and jump animations. It has new fields, an **On** switch and an **Older version** label on copies added earlier, which keep working as before. See [Starter Scripts](/editor/scripting/starter-scripts)
+- **Visual coding — behaviour nodes** — Set Behaviour Enabled switches a starter on or off from another script, and On Jump and On Land run actions when the platformer jumps or lands. They need a copy of PlatformerController added after this release
+- Engine updated to `v4.3.0`, which reports the real grounded state and velocity for player bodies
 - **Level templates** — pick a starting level when you create a project or a level: an empty level, a platformer or a top-down game. A notice explains what was added when the level opens
 - **Starter scripts** — an entity's Scripts inspector has a **Starter scripts** menu with ready-made behaviours: platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, and Simple Collectible
 - **Script fields** — each attached script can expose fields that you edit per entity in the inspector, under the script
@@ -27,7 +30,6 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **On Enter and On Leave nodes** — a visual coding node pair for triggers, with an optional **Only tag** and an **other** output that holds the entity that entered or left. A node pointed at an entity without a trigger shows a warning
 - **Simple Collectible** uses the entity's trigger when it has one, so the player runs through it without being slowed, and works as before otherwise
 - **Disable Physics** now removes only the entity's physics body; the entity itself stays in the scene
-- Engine updated to `v4.3.0`
 
 ## November 2026
 
