@@ -29,7 +29,7 @@ HUD elements whose **Show on** is set to **Touch devices** are hidden in the pre
 
 In the editor viewport these elements stay visible, with a small **Touch only** or **Not on touch** label, so you can still place them.
 
-To see touch-only elements running, open your game on a phone or tablet through **Share** (the **Play online** tab).
+To see touch-only elements running, open your game on a phone or tablet through **Publish** (the **Play online** tab).
 
 ## Console
 

@@ -17,7 +17,7 @@ The header spans the top of the editor and provides access to high-level actions
 | **Preview controls** | Play, Pause, Stop and Select Element buttons to run your game inside the editor — see [Game Preview](/editor/scene/preview) |
 | **Level / Code toggle** | Switch between the 3D level editor and the code editor |
 | **Build button** | Trigger a build of your game |
-| **Publish button** | Deploy your game to the cloud |
+| **Publish button** | Deploy your game to the cloud, or download it as a .zip |
 | **Help menu** | Getting Started tutorial, Documentation, Report issue, About Mage Studio |
 | **User avatar** | Account dropdown with your username, **Usage** (storage and deployment limits), and **Sign out** |
 

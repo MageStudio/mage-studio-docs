@@ -37,11 +37,11 @@ Click **Build** in the top toolbar. The button shows the time since the last suc
 
 ## 6. Publish
 
-1. Click **Share** in the top toolbar and stay on the **Play online** tab.
+1. Click **Publish** in the top toolbar and stay on the **Play online** tab.
 2. Select your build and choose the start level.
 3. Click **Publish**.
 
-Your game is live at `https://{deployment-name}.play.mage.studio`, and the dialog shows the link with a copy button. Send it to anyone. To publish a newer build later, open **Share**, pick the build and click **Update**. See [Deploying](/editor/build-and-deploy/deploying).
+Your game is live at `https://{deployment-name}.play.mage.studio`, and the dialog shows the link with a copy button. Send it to anyone. To publish a newer build later, open **Publish**, pick the build and click **Update**. See [Deploying](/editor/build-and-deploy/deploying).
 
 ## Next steps
 

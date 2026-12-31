@@ -18,7 +18,7 @@ Run `npm install --save mage-engine@latest` in your project. See the [installati
 
 ## How do I deploy a game?
 
-In the editor, click **Build** and then **Share**, and publish from the **Play online** tab. Your game gets a public URL on `play.mage.studio`. The alpha allows 3 deployments. See the [quick start](/editor/getting-started/quick-start) and [Deploying](/editor/build-and-deploy/deploying).
+In the editor, click **Build** and then **Publish**, and publish from the **Play online** tab. Your game gets a public URL on `play.mage.studio`. The alpha allows 3 deployments. See the [quick start](/editor/getting-started/quick-start) and [Deploying](/editor/build-and-deploy/deploying).
 
 If you built your game with the engine in your own project, create a production build, which outputs your files to the `dist/` folder, then host it on any static file server, since Mage applications are client-side only. Some features require HTTPS in production, so make sure your host supports it. See the [self-hosting guide](/engine/advanced/deploy).
 

@@ -510,6 +510,7 @@ export default defineConfig({
           items: [
             { text: "Building", link: "/editor/build-and-deploy/building" },
             { text: "Deploying", link: "/editor/build-and-deploy/deploying" },
+            { text: "Downloading your game", link: "/editor/build-and-deploy/downloading" },
           ],
         },
         {
