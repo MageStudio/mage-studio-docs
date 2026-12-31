@@ -6,6 +6,19 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 ## minor: `v4.3.0` **Latest**
 
+Holdable HUD buttons:
+- HUD widgets accept `on("press")` and `on("release")`, and have `isPressed()`. Release also runs when the pointer slides off, the touch is cancelled, the button is hidden or the window loses focus. Text inputs don't support them. `click` is unchanged
+- Widget definitions take `showOn`: `"all"` (default), `"touch"` or `"no-touch"`, and `UI.isTouchDevice()` tells you whether the main pointer is a finger
+- A button that uses press or release no longer selects text, opens a context menu or scrolls and zooms the page while held
+
+Player physics:
+- A player body's state accepts `jumpCut`: a number that multiplies a rising speed once (for a short hop when the jump button is let go early), or `{ above, factor }` to cut only a speed above a limit. A pending `jump` or `jumpCut` survives until the next physics step
+
+Entity movements:
+- `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
+- A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
+- The entity page now documents the third argument as an options object; it was listed as `easing`. See [Movement options](/engine/advanced/core/entity#movement-options)
+
 Sounds:
 - `sound.play` takes an options object, `{ volume, loop, pitch, mode, delay, ramp }`. A missing key means the sound's own value. `mode: "overlap"` adds a copy on top of the playing ones, up to 8 at once; the default `"restart"` starts again. The older `play(volume, delay, ramp)` form still works
 - New `pause()`, which a later `play` continues from, and `stop()` goes back to the start. New `setSource`, `setLoop` and `setAutoplay`, and `setVolume` takes 0 to 1 and is kept for later plays
@@ -13,11 +26,6 @@ Sounds:
 - Browsers block sound until the first tap or key press: one-shot sounds asked for before it are skipped and looping ones start at it. Sounds also pause with the game
 - New `Audio.setEditMode(boolean)`: while on, no sound starts
 - The audio page now documents these, with the right imports, and no longer lists methods the engine does not have. See [Audio](/engine/advanced/assets/audio)
-
-Entity movements:
-- `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
-- A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
-- The entity page now documents the third argument as an options object; it was listed as `easing`. See [Movement options](/engine/advanced/core/entity#movement-options)
 
 ## patch: `v4.2.2`
 
