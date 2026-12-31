@@ -199,6 +199,34 @@ Use **other** to act on the visitor, for example to hurt the player who walked i
 | **Play / Stop / Pause Sound** | Control audio playback |
 | **Set Volume** | Adjust audio volume |
 
+### Particle Nodes
+
+The **Particles** category plays and stops a particle effect, such as Burst, Fire or Rain. Both nodes are available in level and entity scripts.
+
+| Node | Inputs | Description |
+|------|--------|-------------|
+| **Play Particles** | **effect**, **position** (optional) | Plays the effect. With a position connected, it plays there; without one, it plays where the effect is placed |
+| **Stop Particles** | **effect** | Stops the effect. Pieces already in the air finish |
+
+Connect an effect entity (an **Entity**, **Find Entity By Name** or similar node) to **effect**. A **position** is a world position, such as the **position** output of **Get Position**. If you wire an entity that is not a particle effect, the node shows a warning: "*name* isn't a particle effect. Connect one, such as Burst or Fire."
+
+With a position, a Burst plays there without moving the placed effect. Effects that run on, such as Fire and Rain, start there and run until **Stop Particles**; playing one again moves it.
+
+::: tip Waiting for Play Particles
+An effect that should wait for **Play Particles** needs both **Auto Emit** and **Emit in Editor** off. Burst has only **Auto Emit**, which is off by default.
+:::
+
+#### Example: a burst when a coin is collected
+
+On the coin's script, add a Burst to the level and name it, for example `CoinBurst`:
+
+1. **On Collision** (or your own pickup event) starts the flow.
+2. **Self** goes into **Get Position**.
+3. **Find Entity By Name** with `CoinBurst` goes into the **effect** input of **Play Particles**, and **Get Position**'s **position** output goes into its **position** input.
+4. Then **Destroy Entity** on **Self** removes the coin.
+
+The burst plays where the coin was, and keeps playing after the coin is gone.
+
 ### Light Nodes
 
 | Node | Description |
