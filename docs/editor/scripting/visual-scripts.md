@@ -194,6 +194,18 @@ These nodes work with the [PlatformerController starter](/editor/scripting/start
 | **On Jump** | Runs its actions once each time the entity's PlatformerController jumps |
 | **On Land** | Runs its actions once each time the entity's PlatformerController lands |
 
+### Lives Nodes
+
+These nodes work with the [Lives, Hurts and Checkpoint starters](/editor/scripting/starter-scripts#lives-hurts-and-checkpoint). Each takes an **entity** input that must have the Lives starter. In an entity script, leaving it empty uses the script's own entity. A level script has no entity of its own, so connect one. An entity without Lives logs one warning in the console.
+
+| Node | Inputs | Outputs | Description |
+|------|--------|---------|-------------|
+| **Hurt** | **entity**, **amount** (number, default `1`; also a field on the node, **Lives taken**) | none | Takes lives from the entity. It does nothing during the entity's pause or safe time |
+| **Restore Lives** | **entity** | none | Fills the lives, forgets the checkpoints and takes the entity back to its start |
+| **On Hurt** | **entity** | **action**, **livesLeft** (number), **other** (entity) | Runs each time the entity loses lives. **other** is what hurt it, and is empty when there is no other entity |
+| **On Out Of Lives** | **entity** | **action** | Runs when the entity loses its last life |
+| **On Checkpoint** | **entity** | **action**, **checkpoint** (entity) | Runs when the place the entity returns to changes. **checkpoint** is the checkpoint entity |
+
 ### Controls Nodes
 
 | Node | Description |

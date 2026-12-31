@@ -8,6 +8,9 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Lives, Hurts and Checkpoint starters** — three new starter scripts: Lives gives an entity lives, a pause after a hit, a safe time and a return to its last checkpoint, Hurts takes lives from whatever touches it, and Checkpoint marks where it returns to. See [Starter Scripts](/editor/scripting/starter-scripts#lives-hurts-and-checkpoint)
+- **Visual coding — lives nodes** — Hurt, Restore Lives, On Hurt, On Out Of Lives and On Checkpoint, to hurt or restore an entity and react to its lives. See [Visual Scripts](/editor/scripting/visual-scripts#lives-nodes)
+- **Platformer template** — the Platformer level now has a player with lives, a trap, a checkpoint and a lives count on screen that restarts the level when the lives run out
 - **Built-in asset library** — every project includes a small set of library models, images and audio marked with a **Library** badge. They are read-only, can't be deleted and don't count toward storage. Drag a library model into the viewport, generate collision for it, and find its licence and credit in the Metadata card
 - **Touch buttons** — HUD elements have a **Show on** setting (**Everything**, **Touch devices**, **Not on touch devices**), and elements limited to touch devices are hidden in Preview on a laptop. New **On UI Press**, **On UI Release**, **Is UI Pressed** and **Is Touch Device** nodes work with held buttons, and the platformer controller has **Left button**, **Right button** and **Jump button** fields
 - **Burst effect** — a new **Burst** element under FX: short bursts of coloured pieces with Colour, Amount, Force, Fall, Lifetime and Size settings and a **Play** button to preview it while editing. Needs engine `v4.3.0`
