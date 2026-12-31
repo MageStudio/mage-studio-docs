@@ -42,7 +42,23 @@ Tabs: **Global**, **Scripts**, and **Light** — properties vary by light type. 
 
 ### Particles & Effects
 
-Fire, Explosion, Trail, Rain, Snow, and Fountain emitters expose an **emit mode** (Continuous / Burst / Timed), test play/stop controls, per-effect parameters, and a texture slot. Scenery entities (Sky, Skybox, Water, Mirror) have their own settings.
+Fire, Explosion, Trail, Rain, Snow, and Fountain emitters expose an **emit mode** (Continuous / Burst / Timed), test play/stop controls, per-effect parameters, and a texture slot. 
+
+**Burst** has a simpler inspector, titled Burst Properties, with only these settings:
+
+| Setting | Default | Range |
+|---------|---------|-------|
+| **Colour** | `#ffd166` | any colour |
+| **Amount** | 12 | 1 to 100 pieces |
+| **Force** | 6 | 0 to 100 units per second |
+| **Fall** | 16 | 0 to 100 units per second squared |
+| **Lifetime** | 0.5 | 0.1 to 10 seconds |
+| **Size** | 0.16 | 0.01 to 10 units |
+| **Auto Emit** | off | plays one burst when the game starts |
+
+A **Play** button shows the burst while you edit. Burst has no emit mode, texture or **Emit in Editor** setting. Up to 10 bursts of one Burst show at once; after that the oldest ends early.
+
+Scenery entities (Sky, Skybox, Water, Mirror) have their own settings.
 
 ### Audio
 
