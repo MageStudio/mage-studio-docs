@@ -29,7 +29,6 @@ The editor ships continuously — this changelog groups the highlights by month.
 - **On Enter and On Leave nodes** — a visual coding node pair for triggers, with an optional **Only tag** and an **other** output that holds the entity that entered or left. A node pointed at an entity without a trigger shows a warning
 - **Simple Collectible** uses the entity's trigger when it has one, so the player runs through it without being slowed, and works as before otherwise
 - **Disable Physics** now removes only the entity's physics body; the entity itself stays in the scene
-- Engine updated to `v4.3.0`
 
 ## November 2026
 
