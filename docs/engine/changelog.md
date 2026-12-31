@@ -11,6 +11,23 @@ Follow camera:
 - `camera.shake(strength, seconds)` shakes the view, and is skipped when the player prefers reduced motion
 - See [Camera](/engine/advanced/core/camera)
 
+Triggers:
+- The new `trigger` option on `enablePhysics()` turns a `BOX`, `SPHERE` or `MODEL_SHAPE` collider into an area that things pass through. It fires `PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER` and `LEAVE` once per visitor, with `data.other` and `data.otherUuid`
+- New `isTrigger()` on elements, and `disablePhysics()` to switch an element's collider off (calling `enablePhysics()` with no arguments reuses the stored options). Disabling a trigger makes everything inside leave
+- See [Triggers](/engine/advanced/physics#triggers)
+
+Holdable HUD buttons:
+- HUD widgets accept `on("press")` and `on("release")`, and have `isPressed()`. Release also runs when the pointer slides off, the touch is cancelled, the button is hidden or the window loses focus. Text inputs don't support them. `click` is unchanged
+- Widget definitions take `showOn`: `"all"` (default), `"touch"` or `"no-touch"`, and `UI.isTouchDevice()` tells you whether the main pointer is a finger
+- A button that uses press or release no longer selects text, opens a context menu or scrolls and zooms the page while held
+
+Player physics:
+- A player body's state accepts `jumpCut`: a number that multiplies a rising speed once (for a short hop when the jump button is let go early), or `{ above, factor }` to cut only a speed above a limit. A pending `jump` or `jumpCut` survives until the next physics step
+
+Particles:
+- New **Burst** effect (`PARTICLES.BURST`): short bursts of coloured pieces with `color`, `amount`, `force`, `fall`, `lifetime`, `size` and `autoEmit` options. Up to 10 bursts per effect show at once, and one effect costs a single draw call however many pieces are alive. See [Burst Effect](/engine/advanced/effects/particles#burst-effect)
+- Every particle effect now has `play({ position })` and `stop()`. `position` is an optional world position. See [Playing and Stopping](/engine/advanced/effects/particles#playing-and-stopping)
+
 Entity movements:
 - `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
 - A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
