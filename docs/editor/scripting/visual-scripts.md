@@ -218,8 +218,41 @@ These nodes work with the [Lives, Hurts and Checkpoint starters](/editor/scripti
 
 | Node | Description |
 |------|-------------|
-| **Play / Stop / Pause Sound** | Control audio playback |
-| **Set Volume** | Adjust audio volume |
+| **Play Sound** | Play a sound placed in the level |
+| **Stop Sound** | Stop a sound and go back to its start |
+| **Pause Sound** | Pause a sound; the next Play Sound goes on from the same point |
+| **Set Volume** | Set a sound's volume, from 0 to 1 |
+
+### Sound Nodes
+
+The four sound nodes work in entity and level scripts. Each one has an **entity** input: connect the sound entity you placed in the level (see [Adding Elements](/editor/scene/adding-elements#sound) and the [inspector](/editor/inspector/properties#audio)).
+
+#### Play Sound
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Volume (0-1)** | empty ("Sound's own") | Volume for this play only. Empty uses the volume set in the inspector. Accepts a wired number |
+| **Loop** | Sound's own | **Sound's own**, **On** or **Off** |
+| **Pitch (1 = normal)** | 1 | Playback speed and pitch. Accepts a wired number |
+| **If already playing** | Start again | **Start again** restarts the sound. **Play on top** adds another copy while the first keeps playing |
+
+With **Play on top**, many plays in a row (coins, for example) are all heard, up to 8 copies of the same sound at once. A ninth replaces the oldest.
+
+#### Stop Sound, Pause Sound and Set Volume
+
+- **Stop Sound** stops every copy of the sound and goes back to the start.
+- **Pause Sound** pauses it. A later **Play Sound** goes on from the same point.
+- **Set Volume** takes a value from 0 to 1 (default 1, or a wired number). It lasts until the level restarts, and it applies to every later play that leaves Volume empty.
+
+#### Warnings on the node
+
+A sound node shows an amber warning when the connected entity isn't a sound ("This entity isn't a sound") or when the sound has no file chosen yet. Connections are never refused, and the warning doesn't stop the game.
+
+#### Browsers block sound until the first tap
+
+Browsers keep sound blocked until the player taps or presses a key. A one-shot sound asked for before that is skipped, not saved up, and no error is logged. A looping sound starts at the first tap or key press instead.
+
+Sounds follow the level: they stop when the level is left or restarted, and they pause with the game.
 
 ### Particle Nodes
 

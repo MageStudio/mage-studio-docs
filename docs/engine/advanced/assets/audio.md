@@ -5,9 +5,7 @@ The Audio module provides a comprehensive system for loading and playing sounds 
 ## Import
 
 ```javascript
-import Audio, { AUDIO_RAMPS } from "mage-engine";
-import AmbientSound from "mage-engine/audio/ambientSound";
-import DirectionalSound from "mage-engine/audio/directionalSound";
+import { Audio, AmbientSound, DirectionalSound, AUDIO_RAMPS } from "mage-engine";
 ```
 
 ## Audio Ramps
@@ -49,13 +47,28 @@ await Audio.load(
 
 ## Master Volume
 
+The master volume scales every sound. It starts at `1`, and a sound's own volume also starts at `1`.
+
 ```javascript
 // Set master volume (affects all sounds)
-Audio.setVolume(1.5);
+Audio.setVolume(0.8);
 
 // Get current master volume
 const volume = Audio.getVolume();
 ```
+
+::: warning Quieter than before
+Earlier versions started the master volume at `2` and each sound at `5`. Both now start at `1`, so games that relied on the old defaults sound quieter. Raise the volume where you need it.
+:::
+
+## Browsers Block Sound Until the First Tap
+
+Browsers keep sound blocked until the player taps or presses a key. Until then:
+
+- A one-shot sound you ask to play is skipped. It is not saved up and no error is logged.
+- A looping sound is remembered and starts at the first tap or key press.
+
+While the game is paused, one-shot sounds are skipped in the same way, and a looping sound starts when the game resumes.
 
 ## AmbientSound
 
@@ -64,24 +77,27 @@ Non-positional sound that plays equally from all directions. Perfect for backgro
 ### Constructor
 
 ```javascript
-new AmbientSound(assetId, options);
+new AmbientSound(source, options);
 ```
+
+`source` is the name of a loaded audio asset.
 
 ### Options
 
-| Option                | Type      | Default | Description           |
-| --------------------- | --------- | ------- | --------------------- |
-| `loop`                | `boolean` | `false` | Loop the sound        |
-| `loopStart`           | `number`  | -       | Loop start time       |
-| `loopEnd`             | `number`  | -       | Loop end time         |
-| `autoplay`            | `boolean` | `false` | Auto-play on creation |
-| `reconnectAfterReset` | `boolean` | `false` | Reconnect after reset |
-| `name`                | `string`  | -       | Sound instance name   |
+| Option             | Type      | Default | Description                    |
+| ------------------ | --------- | ------- | ------------------------------ |
+| `volume`           | `number`  | `1`     | The sound's own volume, 0 to 1 |
+| `loop`             | `boolean` | `false` | Loop the sound                 |
+| `loopStart`        | `number`  | -       | Loop start time, in seconds    |
+| `loopEnd`          | `number`  | -       | Loop end time, in seconds      |
+| `autoplay`         | `boolean` | `false` | Play when the sound is created |
+| `reconnectOnReset` | `boolean` | -       | Reconnect after reset          |
+| `name`             | `string`  | -       | Sound instance name            |
 
 ### Example
 
 ```javascript
-import AmbientSound from "mage-engine/audio/ambientSound";
+import { AmbientSound } from "mage-engine";
 
 // Background music
 const music = new AmbientSound("background_music", {
@@ -99,31 +115,29 @@ click.play();
 
 ## DirectionalSound
 
-3D positional sound with spatial audio properties. Perfect for sound effects in the game world.
+3D positional sound with spatial audio properties. Perfect for sound effects in the game world. It takes the same options as `AmbientSound`, plus these:
 
 ### Constructor
 
 ```javascript
-new DirectionalSound(assetId, options);
+new DirectionalSound(source, options);
 ```
 
 ### Options
 
-| Option          | Type      | Default | Description               |
-| --------------- | --------- | ------- | ------------------------- |
-| `innerAngle`    | `number`  | `360`   | Inner cone angle          |
-| `outerAngle`    | `number`  | `0`     | Outer cone angle          |
-| `outerVolume`   | `number`  | `0`     | Volume outside outer cone |
-| `maxDistance`   | `number`  | `10000` | Maximum hearing distance  |
-| `rolloffFactor` | `number`  | `1`     | Distance rolloff rate     |
-| `refDistance`   | `number`  | `1`     | Reference distance        |
-| `loop`          | `boolean` | `false` | Loop the sound            |
-| `name`          | `string`  | -       | Sound instance name       |
+| Option                   | Type     | Default | Description               |
+| ------------------------ | -------- | ------- | ------------------------- |
+| `coneInnerAngleDegrees`  | `number` | `360`   | Inner cone angle          |
+| `coneOuterAngleDegrees`  | `number` | `0`     | Outer cone angle          |
+| `coneOuterGain`          | `number` | `0`     | Volume outside outer cone |
+| `maxDistance`            | `number` | `10000` | Maximum hearing distance  |
+| `rolloffFactor`          | `number` | `1`     | Distance rolloff rate     |
+| `refDistance`            | `number` | `1`     | Reference distance        |
 
 ### Example
 
 ```javascript
-import DirectionalSound from "mage-engine/audio/directionalSound";
+import { DirectionalSound } from "mage-engine";
 
 // Explosion sound
 const explosion = new DirectionalSound("explosion", {
@@ -142,17 +156,49 @@ explosion.play();
 
 ### Playback
 
-```javascript
-// Play with fade-in
-sound.play(volume, fadeTime, rampType);
-sound.play(1, 500, AUDIO_RAMPS.EXPONENTIAL);
+`play` takes an options object. Every key is optional, and a missing or `undefined` key means the sound's own value.
 
-// Stop with fade-out
-sound.stop(fadeTime, rampType);
+```javascript
+sound.play();
+
+sound.play({
+  volume: 0.5, // 0 to 1, this play only. Default: the sound's own volume
+  loop: true, // Default: the sound's own loop setting
+  pitch: 1.5, // Playback rate, 0.1 to 16. Default 1
+  mode: "overlap", // "restart" (default) or "overlap"
+  delay: 500, // Fade-in in milliseconds. Default 0
+  ramp: AUDIO_RAMPS.EXPONENTIAL, // Fade-in curve. Default LINEAR
+});
+```
+
+| Option   | Description |
+| -------- | ----------- |
+| `volume` | Volume for this play only. It does not change the sound's own volume |
+| `loop`   | Loop for this play only |
+| `pitch`  | Playback rate. `1` is normal, `2` is an octave up. Clamped to 0.1 to 16 |
+| `mode`   | `"restart"` stops the copies that are playing and starts again. `"overlap"` adds a new copy on top, up to 8 at once; past that the oldest copy is replaced |
+| `delay`  | Fade-in time in milliseconds |
+| `ramp`   | Fade curve, `AUDIO_RAMPS.LINEAR` or `AUDIO_RAMPS.EXPONENTIAL` |
+
+Playing a sound that was paused goes on from the point where it stopped.
+
+The older form `sound.play(volume, fadeTime, rampType)` still works. It fades in over 100 ms by default and does nothing while the sound is already playing.
+
+```javascript
+// Pause, then play to go on from the same point
+sound.pause();
+sound.play();
+
+// Stop and go back to the start, with an optional fade-out
+sound.stop();
 sound.stop(1000, AUDIO_RAMPS.LINEAR);
 ```
 
+`pause()` keeps the position. `stop()` drops it, so the next `play` starts from the beginning.
+
 ### Volume
+
+The volume is 0 to 1 and starts at `1`. `setVolume` changes the sound's own volume and keeps it for every later play, including the ones started with `play()`. A `volume` passed to `play` affects that play only.
 
 ```javascript
 // Set volume
@@ -162,12 +208,24 @@ sound.setVolume(0.5);
 const vol = sound.getVolume();
 ```
 
-### Pitch
+### Source, Loop and Autoplay
 
 ```javascript
-// Adjust pitch (playback rate)
-sound.setPitch(1.5); // Higher pitch
-sound.setPitch(0.5); // Lower pitch
+// Switch to another loaded audio asset (stops the sound first)
+sound.setSource("coin");
+
+// Loop and autoplay settings
+sound.setLoop(true);
+sound.setAutoplay(true);
+```
+
+### Edit mode
+
+`Audio.setEditMode(true)` stops the sounds of the level and keeps any sound from starting until you turn it off again. The editor uses it while you build a level.
+
+```javascript
+Audio.setEditMode(true);
+Audio.setEditMode(false);
 ```
 
 ### Position (DirectionalSound only)
@@ -175,13 +233,6 @@ sound.setPitch(0.5); // Lower pitch
 ```javascript
 // Set 3D position
 sound.setPosition({ x: 10, y: 5, z: -3 });
-```
-
-### Effects
-
-```javascript
-// Add reverb effect
-sound.addConvolver(convolverNode);
 ```
 
 ### Lifecycle
@@ -192,9 +243,6 @@ sound.connect();
 
 // Disconnect from audio graph
 sound.disconnect();
-
-// Reset sound state
-sound.reset();
 
 // Clean up resources
 sound.dispose();
@@ -210,15 +258,13 @@ const duration = sound.duration;
 const sampleRate = sound.sampleRate;
 
 // Get number of channels
-const channels = sound.channels;
+const channels = sound.numberOfChannels;
 ```
 
 ## Complete Example
 
 ```javascript
-import Audio, { AUDIO_RAMPS } from "mage-engine";
-import AmbientSound from "mage-engine/audio/ambientSound";
-import DirectionalSound from "mage-engine/audio/directionalSound";
+import { Audio, AmbientSound, DirectionalSound, AUDIO_RAMPS } from "mage-engine";
 
 class GameAudio {
   constructor() {
@@ -237,18 +283,23 @@ class GameAudio {
       "game"
     );
 
-    // Set master volume
-    Audio.setVolume(1.0);
-
     // Create background music
     this.sounds.music = new AmbientSound("music", {
       loop: true,
+      volume: 0.8,
       name: "background_music",
+    });
+
+    this.sounds.jump = new AmbientSound("jump", { name: "jump_sfx" });
+
+    this.sounds.coin = new DirectionalSound("coin", {
+      maxDistance: 50,
+      name: "coin_sfx",
     });
   }
 
   playMusic() {
-    this.sounds.music.play(0.8, 2000, AUDIO_RAMPS.EXPONENTIAL);
+    this.sounds.music.play({ delay: 2000, ramp: AUDIO_RAMPS.EXPONENTIAL });
   }
 
   stopMusic() {
@@ -256,27 +307,13 @@ class GameAudio {
   }
 
   playJump() {
-    const jump = new AmbientSound("jump", { name: "jump_sfx" });
-    jump.play(0.5);
+    this.sounds.jump.play({ volume: 0.5 });
   }
 
+  // Many coins in a row are all heard with "overlap"
   playCoin(position) {
-    const coin = new DirectionalSound("coin", {
-      maxDistance: 50,
-      name: "coin_sfx",
-    });
-    coin.setPosition(position);
-    coin.play(0.7);
-  }
-
-  playExplosion(position) {
-    const explosion = new DirectionalSound("explosion", {
-      maxDistance: 100,
-      rolloffFactor: 2,
-      name: "explosion_sfx",
-    });
-    explosion.setPosition(position);
-    explosion.play(1.0);
+    this.sounds.coin.setPosition(position);
+    this.sounds.coin.play({ volume: 0.7, mode: "overlap", pitch: 1.2 });
   }
 }
 ```
@@ -288,9 +325,6 @@ The audio listener position is automatically updated based on the camera positio
 ```javascript
 // Update listener position (called automatically)
 Audio.updateListenerPosition();
-
-// Update listener orientation (called automatically)
-Audio.updateListenerOrientation();
 ```
 
 ## Checking Audio State

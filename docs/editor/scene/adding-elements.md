@@ -45,6 +45,8 @@ Sound sources placed in the scene:
 | **Ambient Sound** | Non-directional background audio |
 | **Directional Sound** | Positional audio that changes with listener distance |
 
+A new sound has no file yet and stays silent until you choose one in the [inspector](/editor/inspector/properties#audio). If the project has no audio, upload a sound in the [Assets panel](/editor/assets/) first.
+
 ### FX
 
 Particle effects and scenery:

@@ -62,7 +62,19 @@ Scenery entities (Sky, Skybox, Water, Mirror) have their own settings.
 
 ### Audio
 
-Audio entities provide playback controls for the attached sound file.
+Sound entities (Ambient Sound and Directional Sound) show a **Sound** panel in the inspector. It holds:
+
+| Property | Description |
+|----------|-------------|
+| **File list** | Pick the sound file from the audio files in your project's [Assets panel](/editor/assets/). If the project has no audio yet, the list says "Upload a sound in the Assets panel first" |
+| **Autoplay** | Start the sound when the level starts |
+| **Loop** | Repeat the sound when it reaches the end |
+| **Volume** | A slider from 0 to 1. New sounds start at 1 |
+| **Play** | Plays the chosen file so you can hear it. It becomes **Stop** while the sound plays, and it is disabled until a file is chosen |
+
+Changes to Volume and Loop apply to a preview that is already playing. Sounds stay silent while you edit the level; they play when you run the game. If the chosen file was removed from the project, the file list warns you, and you can pick another one.
+
+Browsers block sound until the player's first tap or key press; see [Visual Scripts](/editor/scripting/visual-scripts#sound-nodes) for what that means for playback.
 
 ### Level
 

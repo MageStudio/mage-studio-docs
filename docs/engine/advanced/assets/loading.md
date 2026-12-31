@@ -172,15 +172,21 @@ const assets = {
 
 ### Using Audio
 
-```javascript
-import { Audio } from 'mage-engine';
+Loaded audio is played through sound entities. Create one with the name of the asset and call `play`:
 
-// Play sound
-Audio.play('jump');
+```javascript
+import { AmbientSound } from 'mage-engine';
+
+// Play a sound
+const jump = new AmbientSound('jump');
+jump.play();
 
 // Play with options
-Audio.play('bgMusic', { loop: true, volume: 0.5 });
+const music = new AmbientSound('bgMusic');
+music.play({ loop: true, volume: 0.5 });
 ```
+
+See [Audio](/engine/advanced/assets/audio) for every option.
 
 ---
 
