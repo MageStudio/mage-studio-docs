@@ -21,7 +21,8 @@ export const PARTICLES = {
     FOUNTAIN: "fountain",
     FIRE: "fire",
     SNOW: "snow",
-    TRAIL: "trail"
+    TRAIL: "trail",
+    BURST: "burst"
 };
 ```
 
@@ -47,6 +48,7 @@ Add a particle emitter to the scene.
 ```javascript
 emitter.emit(duration, life)    // Start emitting
 emitter.stop()                  // Stop emitting
+emitter.play({ position })      // Play the effect, optionally at a world position
 emitter.setPosition(position)   // Move emitter { x, y, z }
 emitter.dispose()               // Remove and cleanup
 emitter.uuid()                  // Get unique ID
@@ -58,6 +60,67 @@ emitter.isSystemDead()          // Check if finished
 - `'once'` - Emit once and stop
 - `Infinity` - Emit continuously
 - `number` - Emit for specified milliseconds
+
+---
+
+## Playing and Stopping
+
+::: tip Since v4.3.0
+Every effect has `play()` and `stop()`.
+:::
+
+```javascript
+effect.play();                              // play where the effect is placed
+effect.play({ position: { x: 4, y: 1, z: 0 } }); // play at a world position
+effect.stop();
+```
+
+`position` is optional and is in world space. `play()` follows the effect's emit mode:
+
+| Emit mode | What `play()` does | What `stop()` does |
+|-----------|--------------------|--------------------|
+| Burst (the [Burst](#burst-effect) effect, or another effect set to the burst mode) | Shows one burst. With a position, the burst appears there and the placed effect does not move | Nothing for the Burst effect: pieces already in the air finish. For other effects, stops emitting |
+| Continuous | Starts emitting and keeps going until `stop()`. With a position, it starts there, and playing it again moves it. Without a position, a running effect goes back to its placed position | Stops emitting; particles already alive finish |
+| Timed | Emits for the effect's duration. With a position, it starts there, and playing again restarts the time at the new position | Stops emitting; particles already alive finish |
+
+---
+
+## Burst Effect
+
+Creates short bursts of coloured pieces, such as a coin pickup or a hit spark. Each `play()` shows one burst. Pieces fly off in random directions, mostly upwards, fall under gravity and shrink away. Everything alive in an effect is drawn with a single draw call, so bursts stay cheap on phones.
+
+```javascript
+const sparkle = Particles.add(PARTICLES.BURST, {
+    color: '#ffd166',
+    amount: 12,
+    force: 6,
+    fall: 16,
+    lifetime: 0.5,
+    size: 0.16
+});
+
+sparkle.play({ position: { x: 2, y: 1, z: 0 } });
+```
+
+| Option | Default | Range | Unit | Description |
+|--------|---------|-------|------|-------------|
+| `color` | `'#ffd166'` | any colour | | Colour of the pieces |
+| `amount` | `12` | 1 to 100, whole numbers | pieces | Pieces in one burst |
+| `force` | `6` | 0 to 100 | units per second | Top starting speed of a piece (each piece starts at half to all of it) |
+| `fall` | `16` | 0 to 100 | units per second squared | How fast the pieces are pulled down |
+| `lifetime` | `0.5` | 0.1 to 10 | seconds | How long a burst lasts |
+| `size` | `0.16` | 0.01 to 10 | units | Size of a piece |
+| `autoEmit` | `false` | | | Play one burst when the level starts |
+
+Values outside a range are clamped, and values that are not numbers fall back to the default.
+
+- **Up to 10 bursts per effect show at once.** Bursts played close together all show in full. After that, each new burst ends the oldest one early.
+- `stop()` does nothing: pieces already in the air always finish.
+- Moving the effect does not move pieces already in the air.
+- Bursts pause with the game and are cleared when the level restarts.
+- `autoEmit` only takes effect when passed as an option; setting it later with `setAutoEmit()` stores the value but plays nothing.
+
+The `Burst` settings also have getters and setters: `setColor`, `setAmount`, `setForce`, `setFall`, `setLifetime` and `setSize`, with matching `get` methods.
 
 ---
 
@@ -355,6 +418,7 @@ class ParticleDemo extends Level {
 - Use smaller textures for particles
 - Dispose emitters when not needed
 - Use `'once'` emission for one-shot effects
+- Use [Burst](#burst-effect) for frequent, short effects such as pickups
 - Consider pooling for frequently spawned effects
 
 ## See Also

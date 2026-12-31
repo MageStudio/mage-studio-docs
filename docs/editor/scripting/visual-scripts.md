@@ -170,7 +170,19 @@ For example, Wait 0.65 after an On Collision event runs its Action about 0.65 se
 | **Set / Get Angular Velocity** | Control rotational speed |
 | **Get Physics State** | Read the body's simulation state. The `grounded` output is a yes/no value, so it connects to **Branch** |
 | **On Collision** | Fires when the entity collides |
+| **On Enter** | Runs once when something enters the entity's trigger |
+| **On Leave** | Runs once when something leaves the entity's trigger |
 | **Set Physics Position / Rotation** | Teleport the physics body |
+
+#### On Enter and On Leave
+
+Both nodes take an **entity** input, which must have **Trigger** turned on in its [Physics tab](/editor/inspector/physics#triggers). If it doesn't, the node shows a warning, "This entity has no trigger".
+
+- **Only tag** (optional) limits the node to visitors that have that tag. Leave it empty to react to anything. On Leave also reacts to a visitor that had the tag when it entered, even if it was destroyed or lost the tag inside.
+- The **action** output runs once per visitor.
+- The **other** output holds the entity that entered or left. It is empty when that entity was destroyed.
+
+Use **other** to act on the visitor, for example to hurt the player who walked into a trap. A thing destroyed or disabled inside a trigger counts as leaving, and a trigger that is disabled makes everything inside leave. **Disable Physics** removes only the entity's physics body; the entity stays in the scene.
 
 ### Starter Behaviour Nodes
 
@@ -197,6 +209,34 @@ These nodes work with the [PlatformerController starter](/editor/scripting/start
 | **Play / Stop / Pause Sound** | Control audio playback |
 | **Set Volume** | Adjust audio volume |
 
+### Particle Nodes
+
+The **Particles** category plays and stops a particle effect, such as Burst, Fire or Rain. Both nodes are available in level and entity scripts.
+
+| Node | Inputs | Description |
+|------|--------|-------------|
+| **Play Particles** | **effect**, **position** (optional) | Plays the effect. With a position connected, it plays there; without one, it plays where the effect is placed |
+| **Stop Particles** | **effect** | Stops the effect. Pieces already in the air finish |
+
+Connect an effect entity (an **Entity**, **Find Entity By Name** or similar node) to **effect**. A **position** is a world position, such as the **position** output of **Get Position**. If you wire an entity that is not a particle effect, the node shows a warning: "*name* isn't a particle effect. Connect one, such as Burst or Fire."
+
+With a position, a Burst plays there without moving the placed effect. Effects that run on, such as Fire and Rain, start there and run until **Stop Particles**; playing one again moves it.
+
+::: tip Waiting for Play Particles
+An effect that should wait for **Play Particles** needs both **Auto Emit** and **Emit in Editor** off. Burst has only **Auto Emit**, which is off by default.
+:::
+
+#### Example: a burst when a coin is collected
+
+On the coin's script, add a Burst to the level and name it, for example `CoinBurst`:
+
+1. **On Collision** (or your own pickup event) starts the flow.
+2. **Self** goes into **Get Position**.
+3. **Find Entity By Name** with `CoinBurst` goes into the **effect** input of **Play Particles**, and **Get Position**'s **position** output goes into its **position** input.
+4. Then **Destroy Entity** on **Self** removes the coin.
+
+The burst plays where the coin was, and keeps playing after the coin is gone.
+
 ### Light Nodes
 
 | Node | Description |
@@ -212,6 +252,45 @@ These nodes work with the [PlatformerController starter](/editor/scripting/start
 | **Set Camera Position** | Move the camera |
 | **Set Camera Look At** | Point the camera at a target |
 | **Set Orbit Enabled** | Enable/disable orbit controls |
+
+### UI Nodes
+
+UI nodes work with the widgets of the HUD: labels, buttons and text inputs. Start with **Get UI Element**, which finds a widget by its name, and wire its `element` output into the other nodes.
+
+| Node | Description |
+|------|-------------|
+| **Get UI Element** | Finds a HUD widget by name |
+| **On UI Click / Change / Submit** | Fires when a button is clicked, or when a text input changes or is submitted with Enter |
+| **On UI Press** | Fires when a button goes down, before the finger or mouse button comes back up |
+| **On UI Release** | Fires when a button that was pressed is let go |
+| **Is UI Pressed** | A true/false value: is the button held right now? Read it from an update or an action |
+| **Is Touch Device** | A true/false value: is the player's main pointer a finger? |
+| **Set UI Text / Value / Visible / Style** | Changes a widget's text, value, visibility or style |
+| **Get UI Text** | Reads a widget's text |
+
+**On UI Press, On UI Release and Is UI Pressed** are for controls that act while a button is held, such as hold to run.
+
+- **When release runs.** On UI Release runs once per press, when the last finger or mouse button comes off. It also runs when the finger slides off the button, when the touch is cancelled, when the button is hidden, and when the window loses focus, so nothing stays stuck. Pressing Enter or Space on a focused button counts as a press, and letting go as a release.
+- **Two buttons at once.** Each button tracks its own touches, so two buttons can be held together with two fingers. Two fingers on the same button count as one press, and release runs when the second one lifts.
+- **A new press needs a new touch.** If a finger slides off a button and back on, the button is not pressed again. Lift the finger and touch the button again.
+- **Text inputs aren't supported.** On UI Press, On UI Release and Is UI Pressed do nothing on a text input. Use On UI Change or On UI Submit instead.
+- **Click still works.** On UI Click behaves as before, including on a button that also uses press and release.
+- **Paused games.** Like On UI Click, press and release keep running while the game is paused, so pause menus can use them.
+- **Holding is safe on phones.** A button that uses press or release doesn't select text, open a context menu, or scroll or zoom the page while it is held.
+
+**Is Touch Device** is true when the main pointer is a finger. A laptop with a touchscreen, where the main pointer is still the mouse, is not a touch device.
+
+#### Touch buttons
+
+This walkthrough adds on-screen controls for a platformer that appear only on phones and tablets.
+
+1. Add three **Button** widgets from the **Add** menu and name them, for example, `left`, `right` and `jump`. Drag them into place in the viewport.
+2. Select each button and, in the inspector, set **Show on** to **Touch devices**. The options are **Everything** (the default), **Touch devices** and **Not on touch devices**.
+3. Select the entity that uses the **PlatformerController** starter script (add it from the **Starter scripts** menu in the entity's Scripts inspector) and, in the controller's fields, pick your buttons in **Left button**, **Right button** and **Jump button**.
+
+The player now runs left and right while a finger holds the matching button, and jumps when the jump button goes down. Letting go of the jump button early gives a short hop. While the game is paused the controller ignores the buttons and forgets what was held, and a controller that is switched off ignores them too.
+
+The buttons stay visible in the editor, each with a small label such as **Touch only**, so you can place them. In the [preview](/editor/scene/preview#touch-only-elements) on a laptop they are hidden.
 
 ### Variable Nodes
 
