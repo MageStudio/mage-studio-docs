@@ -11,6 +11,14 @@ Triggers:
 - New `isTrigger()` on elements, and `disablePhysics()` to switch an element's collider off (calling `enablePhysics()` with no arguments reuses the stored options). Disabling a trigger makes everything inside leave
 - See [Triggers](/engine/advanced/physics#triggers)
 
+Holdable HUD buttons:
+- HUD widgets accept `on("press")` and `on("release")`, and have `isPressed()`. Release also runs when the pointer slides off, the touch is cancelled, the button is hidden or the window loses focus. Text inputs don't support them. `click` is unchanged
+- Widget definitions take `showOn`: `"all"` (default), `"touch"` or `"no-touch"`, and `UI.isTouchDevice()` tells you whether the main pointer is a finger
+- A button that uses press or release no longer selects text, opens a context menu or scrolls and zooms the page while held
+
+Player physics:
+- A player body's state accepts `jumpCut`: a number that multiplies a rising speed once (for a short hop when the jump button is let go early), or `{ above, factor }` to cut only a speed above a limit. A pending `jump` or `jumpCut` survives until the next physics step
+
 Entity movements:
 - `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
 - A newer movement of the same kind on an entity now stops the previous one, so two `goTo` calls no longer fight each other. The stopped movement does not call `onComplete`, but its promise still resolves
