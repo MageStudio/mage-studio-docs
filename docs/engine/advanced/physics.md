@@ -265,6 +265,7 @@ Physics.updateBodyState(character, { jumpCut: { above: 4, factor: 0.45 } });
 | `mass` | Weight in kg (0 = static) | 0 |
 | `colliderType` | `BOX`, `SPHERE`, `PLAYER` or `VEHICLE` | `BOX` |
 | `kinematic` | Script-driven body that pushes dynamic bodies | `false` |
+| `trigger` | Things pass through; see [Triggers](#triggers) | `false` |
 | `friction` | Surface friction | 1 |
 | `restitution` | Bounciness (dynamic bodies) | 0.9 |
 | `damping` | `{ linear, angular }` resistance (dynamic bodies) | `{ linear: 0.2, angular: 0.2 }` |
@@ -348,10 +349,10 @@ element.addEventListener(PHYSICS_EVENTS.ELEMENT.COLLISION, ({ data }) => {
 });
 ```
 
-By default only pairs involving a dynamic (moving) body report contacts — two static bodies never do. To make a static body (such as a trigger zone) report overlaps, opt it in with `collisionEvents` (since **v3.29.0**):
+By default only pairs involving a dynamic (moving) body report contacts — two static bodies never do. To make a static body report overlaps, opt it in with `collisionEvents` (since **v3.29.0**):
 
 ```javascript
-triggerZone.enablePhysics({
+sensor.enablePhysics({
     colliderType: 'BOX',
     mass: 0,
     collisionEvents: true   // static body now reports overlaps (events only, no physical response)
@@ -359,7 +360,11 @@ triggerZone.enablePhysics({
 ```
 
 ::: warning
-`collisionEvents` gives you overlap **events only** — there is no solver response between two static bodies. Use it for triggers and overlap detection, not to make static objects push each other.
+`collisionEvents` gives you overlap **events only** — there is no solver response between two static bodies. It does not make static objects push each other.
+:::
+
+::: tip
+To know when something enters or leaves an area, use a [trigger](#triggers) instead: it reports one event when something comes in and one when it goes out, rather than a contact on every step.
 :::
 
 ### Ray Colliders
@@ -393,6 +398,76 @@ Collision state for physics bodies is also available via the physics state:
 ```javascript
 element.getPhysicsState();  // includes collision information from the simulation
 ```
+
+---
+
+## Triggers
+
+A trigger is a collider that things pass through. It has no solid shape, so it never pushes, blocks or slows anything, and it tells you once when something enters and once when something leaves. Use triggers for coins, checkpoints, finish lines, damage zones and similar areas.
+
+Triggers are available since **v4.3.0**. Turn an element into a trigger with the `trigger` option:
+
+```javascript
+import { Cube, PHYSICS_EVENTS } from 'mage-engine';
+
+const zone = new Cube(4);
+zone.setPosition({ x: 0, y: 2, z: 0 });
+zone.enablePhysics({ colliderType: 'BOX', trigger: true });
+
+zone.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER, ({ data }) => {
+    console.log('entered', data.other, data.otherUuid);
+});
+
+zone.addEventListener(PHYSICS_EVENTS.ELEMENT.TRIGGER.LEAVE, ({ data }) => {
+    console.log('left', data.otherUuid);
+});
+```
+
+The `trigger` option works with the `BOX`, `SPHERE` and `MODEL_SHAPE` colliders. With `PLAYER`, `VEHICLE` or `NONE` it has no effect: the element stays a normal solid collider. This is about the trigger itself. A `PLAYER` or a `VEHICLE` can still be the visitor that enters a trigger. A trigger has no mass and does not fall, but you can move it from scripts or animations, and it follows its parent.
+
+### Events
+
+| Event | When it fires |
+|-------|---------------|
+| `PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER` | Something has come into the trigger. Fires once per visitor |
+| `PHYSICS_EVENTS.ELEMENT.TRIGGER.LEAVE` | Something that was inside has left. Fires once per visitor |
+
+Both events are dispatched on the trigger element. The event's `data` holds:
+
+| Field | Description |
+|-------|-------------|
+| `other` | The element that entered or left, or `null` if it no longer exists (it was destroyed) |
+| `otherUuid` | The UUID of that element. Always set, even when `other` is `null` |
+
+### What counts as entering
+
+- Dynamic bodies, kinematic bodies, `PLAYER` colliders and vehicles count, even if the trigger itself has mass 0.
+- A mass-0 body counts once a script has moved it.
+- Other triggers do not count, and neither do static bodies that never move.
+- Things already inside the trigger when the level starts count as entering, and fire `ENTER` once the level has started.
+- A trigger moved onto something that stands still fires `ENTER` for it.
+- A visitor that is destroyed or has its physics disabled while inside counts as leaving, so `LEAVE` fires and `other` is `null` if it was destroyed.
+- A trigger ignores its own parents: an element never triggers the events of a trigger attached below it.
+
+::: warning
+Overlap is checked once per physics step. Something very fast can cross a thin trigger between two steps and never be noticed. Make the trigger thicker, or slow the object down.
+:::
+
+### Checking and disabling
+
+```javascript
+zone.isTrigger();        // true: physics is enabled, `trigger` is on and the collider supports it
+
+zone.disablePhysics();   // switch the collider off; everything inside leaves
+zone.enablePhysics();    // switch it back on with the options it had
+```
+
+`isTrigger()` returns `false` when physics isn't enabled on the element, when `trigger` is off, or when the collider type doesn't support triggers.
+
+`disablePhysics()` removes only the physics body: the element stays in the scene, with its children and its physics options. Calling `enablePhysics()` with no arguments afterwards reuses the stored options.
+
+- **Disabling a trigger** makes every visitor inside leave: `LEAVE` fires once for each.
+- **Destroying a trigger** fires no `LEAVE` events, since the trigger is gone along with its listeners.
 
 ---
 

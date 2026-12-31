@@ -6,9 +6,26 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 ## minor: `v4.3.0` **Latest**
 
+Triggers:
+- The new `trigger` option on `enablePhysics()` turns a `BOX`, `SPHERE` or `MODEL_SHAPE` collider into an area that things pass through. It fires `PHYSICS_EVENTS.ELEMENT.TRIGGER.ENTER` and `LEAVE` once per visitor, with `data.other` and `data.otherUuid`
+- New `isTrigger()` on elements, and `disablePhysics()` to switch an element's collider off (calling `enablePhysics()` with no arguments reuses the stored options). Disabling a trigger makes everything inside leave
+- See [Triggers](/engine/advanced/physics#triggers)
+
+Holdable HUD buttons:
+- HUD widgets accept `on("press")` and `on("release")`, and have `isPressed()`. Release also runs when the pointer slides off, the touch is cancelled, the button is hidden or the window loses focus. Text inputs don't support them. `click` is unchanged
+- Widget definitions take `showOn`: `"all"` (default), `"touch"` or `"no-touch"`, and `UI.isTouchDevice()` tells you whether the main pointer is a finger
+- A button that uses press or release no longer selects text, opens a context menu or scrolls and zooms the page while held
+
+Player physics:
+- A player body's state accepts `jumpCut`: a number that multiplies a rising speed once (for a short hop when the jump button is let go early), or `{ above, factor }` to cut only a speed above a limit. A pending `jump` or `jumpCut` survives until the next physics step
+
+Particles:
+- New **Burst** effect (`PARTICLES.BURST`): short bursts of coloured pieces with `color`, `amount`, `force`, `fall`, `lifetime`, `size` and `autoEmit` options. Up to 10 bursts per effect show at once, and one effect costs a single draw call however many pieces are alive. See [Burst Effect](/engine/advanced/effects/particles#burst-effect)
+- Every particle effect now has `play({ position })` and `stop()`. `position` is an optional world position. See [Playing and Stopping](/engine/advanced/effects/particles#playing-and-stopping)
+
 Player readings and platformer controls:
 - **Two readings are corrected in every project.** `getPhysicsState("grounded")` on a `PLAYER` body is now `true` only while something is under the player, moving platforms included. Before, it meant "vertical speed under 0.5", which is also true for an instant at the top of a jump. `getLinearVelocity()` on an element with physics now returns the body's real speed from the simulation, not the last speed a script set. Third-person jumping uses the new `grounded`, so a character can no longer jump again at the top of a jump
-- New player body state options `stopAtWalls`, `jumpSetsVelocity` and `jumpCut`, all off unless set, so existing games play as before. See [Physics](/engine/advanced/physics#player-characters)
+- New player body state options `stopAtWalls` and `jumpSetsVelocity` (and `jumpCut`, below), all off unless set, so existing games play as before. See [Physics](/engine/advanced/physics#player-characters)
 
 Entity movements:
 - `goTo`, `rotateTo`, `scaleTo` and `fadeTo` now take an options object as their third argument, `{ easing, onComplete }`, and `onComplete` is called once the movement reaches its target
