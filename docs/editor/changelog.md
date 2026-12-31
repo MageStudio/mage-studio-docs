@@ -8,6 +8,8 @@ The editor ships continuously — this changelog groups the highlights by month.
 
 ## December 2026
 
+- **Follow camera** — a **Follow** tab in the camera inspector makes the camera follow an entity, with offset, look-ahead, follow speeds and a width to keep in view; the camera preview shows the follow view. The Platformer template uses it
+- **Shake Camera and Set Camera Target nodes** in visual coding
 - **Lives, Hurts and Checkpoint starters** — three new starter scripts: Lives gives an entity lives, a pause after a hit, a safe time and a return to its last checkpoint, Hurts takes lives from whatever touches it, and Checkpoint marks where it returns to. See [Starter Scripts](/editor/scripting/starter-scripts#lives-hurts-and-checkpoint)
 - **Visual coding — lives nodes** — Hurt, Restore Lives, On Hurt, On Out Of Lives and On Checkpoint, to hurt or restore an entity and react to its lives. See [Visual Scripts](/editor/scripting/visual-scripts#lives-nodes)
 - **Platformer template** — the Platformer level now has a player with lives, a trap, a checkpoint and a lives count on screen that restarts the level when the lives run out

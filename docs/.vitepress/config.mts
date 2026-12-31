@@ -479,6 +479,7 @@ export default defineConfig({
             { text: "Properties", link: "/editor/inspector/properties" },
             { text: "Materials", link: "/editor/inspector/materials" },
             { text: "Lights", link: "/editor/inspector/lights" },
+            { text: "Camera", link: "/editor/inspector/camera" },
             { text: "Physics", link: "/editor/inspector/physics" },
           ],
         },
