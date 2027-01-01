@@ -186,7 +186,7 @@ Use **other** to act on the visitor, for example to hurt the player who walked i
 
 ### Starter Behaviour Nodes
 
-These nodes work with the [PlatformerController starter](/editor/scripting/starter-scripts). They need a copy of the starter added after they were introduced: a copy marked **Older version** ignores them, and the editor logs one console warning naming the entity.
+These nodes work with the [PlatformerController starter](/editor/scripting/starter-scripts). **Set Behaviour Enabled** also works with the five [motion starters](/editor/scripting/starter-scripts#motions): Bob, Spin, Swing, TimedMove and PatrolBetweenPoints. They need a copy of the starter added after they were introduced: a copy marked **Older version** ignores them, and the editor logs one console warning naming the entity.
 
 | Node | Description |
 |------|-------------|

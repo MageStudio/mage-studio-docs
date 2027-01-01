@@ -1,10 +1,10 @@
 ---
-description: "Ready-made behaviours you add to an entity from the Scripts inspector, with every field of the PlatformerController, Lives, Hurts and Checkpoint starters."
+description: "Ready-made behaviours you add to an entity from the Scripts inspector, with every field of the PlatformerController, Lives, Hurts, Checkpoint and motion starters (Bob, Spin, Swing, TimedMove and PatrolBetweenPoints)."
 ---
 
 # Starter Scripts
 
-Starter scripts are ready-made behaviours for common game needs, such as platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, Simple Collectible, and Lives with its Hurts and Checkpoint partners. You add them to an entity and set their fields, with no code.
+Starter scripts are ready-made behaviours for common game needs, such as platformer and top-down controllers, Follow Target, Patrol Between Points, Take Damage and Flash, Simple Collectible, Lives with its Hurts and Checkpoint partners, and the motions Bob, Spin, Swing and TimedMove. You add them to an entity and set their fields, with no code.
 
 ## Adding a starter
 
@@ -147,3 +147,103 @@ Hurts and Checkpoint notice a touch through the physics simulation, and an entit
 6. Add an **On Out Of Lives** node to a visual script on the player and connect it to **Restart Level**. Press Play and walk into the trap until the lives run out.
 
 The Platformer level template includes this setup: a player with Lives, a trap, a checkpoint and a lives count on screen that restarts the level when the lives run out. See [Visual Scripts](/editor/scripting/visual-scripts#lives-nodes) for the nodes.
+
+## Motions
+
+Five starters move an entity without code: **Bob**, **Spin**, **Swing**, **TimedMove** and **PatrolBetweenPoints**. Add one from the **Starter scripts** menu and set its fields.
+
+| Starter | What it does (the Add script menu description) |
+|---------|-------------|
+| **Bob** | Moves this entity gently back and forth around where you placed it. |
+| **Spin** | Keeps turning this entity around one axis. |
+| **Swing** | Swings this entity from side to side like a pendulum. |
+| **TimedMove** | Moves this entity out and back on a timer, with a warning first. |
+| **PatrolBetweenPoints** | Moves this entity back and forth through the points you add. |
+
+### How the motions work
+
+- **Placed pose.** A motion starts from the position and rotation the entity has when the game starts, and always moves relative to that. Bob, Swing and TimedMove return to it; Spin turns on from it.
+- **Cycle.** A cycle is one full round of the motion. For Bob and Swing it is one trip to both sides and back to the start; for TimedMove it is hidden, warning, out and back, then it begins again.
+- **Each side.** For Bob, **Distance** is how far the entity goes to each side of the placed position, and for Swing, **Angle** is how far it turns to each side of the placed rotation. A Distance of `0.5` therefore covers a total of `1` unit.
+- **Placed rotation.** **Direction** (Bob), **Axis** (Spin and Swing), **Pivot** (Swing) and **Move by** (TimedMove) follow the entity's placed rotation. **Up**, **Forward** and **Right** mean the entity's own up, forward and right, so a tilted entity bobs, spins or moves along its own tilt, not along the world axes.
+- **Colliders.** The entity's collider follows the motion, so a platform carries what stands on it and a moving trap hurts what it touches. These starters are meant for colliders with **mass `0`** (not pushed around by other bodies). A body with mass is moved by physics as well, and the two can fight.
+
+### Start delay, switching off and pausing
+
+Every motion has **On** and **Start delay (s)**.
+
+- **During Start delay** the entity stays at its placed pose. The delay counts only while the motion is on, and it runs once, when the game starts.
+- **While the game is paused** the motion waits and carries on from the same point when the game resumes.
+- **Switched off** (clear **On**, or use the **Set Behaviour Enabled** node), Bob, Spin, Swing and PatrolBetweenPoints freeze where they are. Switched on again, they continue from that point and don't wait for the Start delay again.
+- **TimedMove** behaves differently: when switched off it goes back to its placed position and then stops. When switched on again it starts again from the beginning, with its Start delay and then **Hidden**.
+
+To put copies out of step, give each one a different **Start delay (s)**. For example, add Bob to three coins and set the delays to `0`, `0.4` and `0.8`: they rise and fall one after the other instead of all together. The same works for a row of TimedMove spikes.
+
+### Combining motions
+
+Bob moves the position and Spin turns the rotation, so you can add both to one entity, for example a floating, turning pickup. Two starters that both move the entity's position, such as Bob and PatrolBetweenPoints, or Bob and TimedMove, can't be told apart: the one lower in the entity's script list wins and the other has no visible effect. Spin and Swing both turn the entity, so the same applies to them. Swing with a **Pivot** other than `0, 0, 0` also moves the position.
+
+### Bob
+
+| Field | Default | Unit | Description |
+|-------|---------|------|-------------|
+| **On** | on | yes/no | Turn it off to freeze the motion where it is. Other scripts can switch it too |
+| **Distance** | `0.1` | world units | How far it moves to each side of the placed position. At least `0` |
+| **Seconds per cycle** | `2` | seconds | How long one trip to both sides and back takes. At least `0.1` |
+| **Direction** | Up | Up, Forward or Right | Which way it moves first. Follows the entity's placed rotation |
+| **Start delay (s)** | `0` | seconds | Seconds to wait before the motion starts. At least `0` |
+
+### Spin
+
+| Field | Default | Unit | Description |
+|-------|---------|------|-------------|
+| **On** | on | yes/no | Turn it off to freeze the motion where it is |
+| **Turns per second** | `0.5` | turns per second | How fast it turns. A negative number turns the other way, and `0` doesn't turn |
+| **Axis** | Up | Up, Forward or Right | What it turns around. Follows the entity's placed rotation |
+| **Start delay (s)** | `0` | seconds | Seconds to wait before the motion starts. At least `0` |
+
+### Swing
+
+| Field | Default | Unit | Description |
+|-------|---------|------|-------------|
+| **On** | on | yes/no | Turn it off to freeze the motion where it is |
+| **Angle (°)** | `78` | degrees | How far it swings to each side of the placed rotation. At least `0` |
+| **Seconds per cycle** | `3.2` | seconds | How long one swing to both sides and back takes. It is slowest at the two ends. At least `0.1` |
+| **Axis** | Forward | Up, Forward or Right | What it swings around. Follows the entity's placed rotation |
+| **Pivot** | `0, 0, 0` | world units | The point it swings around, measured from the entity and following its placed rotation. `0, 0, 0` swings around the entity itself |
+| **Start delay (s)** | `0` | seconds | Seconds to wait before the motion starts. At least `0` |
+
+To hang a blade from a ceiling, put the **Pivot** at the hook: for example `0, 2, 0` swings the entity around a point `2` units above it, and that point stays still.
+
+### TimedMove
+
+TimedMove waits, shows a short warning, comes out fully, stays out and goes back. One cycle is **Hidden**, then **Warning**, then a quick move out (`0.1` seconds), then **Out**, then a return (`0.4` seconds). It then repeats, which suits traps that pop out of the floor or a wall.
+
+| Field | Default | Unit | Description |
+|-------|---------|------|-------------|
+| **On** | on | yes/no | Turn it off and it goes back to its placed position, then stops |
+| **Move by** | `0, 0, 0` | world units | How far it comes out, measured from the placed (hidden) position and following its placed rotation. Required: the default doesn't move anything |
+| **Hidden (s)** | `1.5` | seconds | How long it waits at the placed position before each warning. At least `0` |
+| **Warning (s)** | `0.55` | seconds | How long it shows the warning distance before coming out fully. At least `0` |
+| **Warning distance (%)** | `25` | percent of Move by | How far it comes out during the warning. From `0` to `100` |
+| **Out (s)** | `0.9` | seconds | How long it stays fully out before going back. At least `0` |
+| **Start delay (s)** | `0` | seconds | Seconds to wait before the motion starts. At least `0` |
+
+### PatrolBetweenPoints
+
+PatrolBetweenPoints moves the entity from point to point along a route and back again.
+
+| Field | Default | Unit | Description |
+|-------|---------|------|-------------|
+| **On** | on | yes/no | Turn it off to freeze the entity where it is |
+| **Points** | empty | positions | The route, in order. At least `2` points are needed to move |
+| **Speed (units/s)** | `2` | units per second | How fast it travels. At least `0` |
+| **Roll while moving** | off | yes/no | Turns the entity like a ball as it moves, so it doesn't slide |
+| **Radius** | `0.5` | world units | The radius of the ball. Only used when **Roll while moving** is on. At least `0.01` |
+| **Start delay (s)** | `0` | seconds | Seconds to wait before the entity starts to move. At least `0` |
+
+Points are positions in the space of the entity's parent.
+
+### Older PatrolBetweenPoints copies
+
+Copies of PatrolBetweenPoints added before these fields existed keep working exactly as before, with only **Points** and **Speed**. They don't get **On**, **Roll while moving**, **Radius** or **Start delay (s)**. To get them, add **PatrolBetweenPoints** from the **Starter scripts** menu again, set its points and remove the older copy.
