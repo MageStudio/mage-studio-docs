@@ -43,10 +43,12 @@ The preview settings panel lets you tune how the game is rendered:
 |---------|---------|
 | **Resolution** | Full (container), 1920×1080, 1280×720, 854×480, 640×360, or custom |
 | **Pixel Ratio** | Device default, 0.5× – 2× |
-| **Shadows** | Off / Low / Medium / High |
+| **Shadows** | As published (default) / Off / Low / Medium / High |
 | **Anti-Aliasing** | On / Off |
 | **Max FPS** | Unlimited / 30 / 60 / 120 |
 | **Debug** | FPS counter, wireframe, bounding boxes |
+
+**As published** leaves the shadows as your level sets them, so the preview matches the published game. The other options override the level's shadows for the preview only, which helps when testing how the game runs with shadows off or at a different filter.
 
 Settings persist between sessions and can be reset to defaults.
 

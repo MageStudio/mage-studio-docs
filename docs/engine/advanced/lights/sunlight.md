@@ -30,9 +30,12 @@ new SunLight(options);
 | `position`  | `Object` | -              | Initial position `{x, y, z}`    |
 | `near`      | `number` | `0.1`          | Shadow camera near plane        |
 | `far`       | `number` | `100`          | Shadow camera far plane         |
-| `fov`       | `number` | `75`           | Shadow camera field of view     |
+| `fov`       | `number` | `75`           | Shadow camera field of view (a directional light ignores it) |
 | `mapSize`   | `number` | `512`          | Shadow map resolution           |
 | `bias`      | `number` | `-0.0001`      | Shadow bias to reduce artifacts |
+| `shadowFollow` | `string` or `Object` | unset | What the shadow square follows: `"camera"`, `"entity"` or `"none"`, or `{ mode, target }` where `target` is the uuid of the entity to follow |
+| `shadowArea` | `number` | unset | Width of the shadow square, in units. When unset, `far` sets it as before |
+| `shadowSoftness` | `number` | unset | Shadow edge softness from `0` (hard) to `1` (soft) |
 
 ## Examples
 
@@ -66,8 +69,20 @@ const sun = new SunLight({
   mapSize: 2048,
   near: 0.5,
   far: 200,
-  fov: 90,
   bias: -0.0005,
+});
+```
+
+### Shadows That Follow the Camera
+
+```javascript
+// A 40 unit square of sharp shadows that moves with the camera
+const sun = new SunLight({
+  position: { x: 50, y: 100, z: 50 },
+  mapSize: 1024,
+  shadowFollow: "camera",
+  shadowArea: 40,
+  shadowSoftness: 0.25,
 });
 ```
 
@@ -95,11 +110,45 @@ const sunset = new SunLight({
 
 | Method                        | Description                        |
 | ----------------------------- | ---------------------------------- |
-| `setShadow(options)`          | Configures shadow settings         |
-| `setShadowNearFar(near, far)` | Sets shadow camera clipping planes |
-| `setShadowFov(fov)`           | Sets shadow camera field of view   |
-| `setShadowMapSize(size)`      | Sets shadow map resolution         |
-| `setShadowBias(bias)`         | Sets shadow bias                   |
+| `setShadowCameraNearFar(near, far)` | Sets shadow camera clipping planes. Also sets the square's width to `far`, unless `shadowArea` is set |
+| `setShadowRange(near, far)`   | Sets near and far and keeps the square's width as it was |
+| `setShadowCameraFov(fov)`     | Stored, but a directional light has no field of view |
+| `setMapSize(size)`            | Sets shadow map resolution         |
+| `setBias(bias)`               | Sets shadow bias                   |
+
+### Following the Camera
+
+By default the shadow square is centred on the light, so objects outside it have no shadow. Set a follow mode to keep the square, and the shadow detail, where the player is.
+
+| Method                             | Description                                                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `setShadowFollow(mode, target)`    | Sets `"camera"`, `"entity"` or `"none"`. For `"entity"`, `target` is an element or its uuid                    |
+| `getShadowFollow()`                | Returns `{ mode, target }`, or `undefined` when no follow mode was ever set                                  |
+| `resetShadowFollow()`              | Same as `setShadowFollow("none")`                                                                            |
+| `setShadowArea(area)`              | Sets the width of the shadow square in units. Ignores values that are not positive numbers                   |
+| `getShadowArea()`                  | Returns the area, or `undefined` when unset                                                                  |
+| `setShadowSoftness(softness)`      | Sets edge softness from 0 to 1 (values outside are clamped). Switches the scene to hard shadows if needed    |
+| `getShadowSoftness()`              | Returns the softness, or `undefined` when unset                                                              |
+| `isInShadowArea(box)`              | Takes a THREE `Box3`. Returns `false` only when the box lies entirely outside the covered volume             |
+| `setShadowOutlineVisible(visible)` | Shows or hides an outline of the covered square. Needs `addHelpers()`                                        |
+| `isShadowOutlineVisible()`         | Returns whether the outline is requested                                                                     |
+
+With `"camera"` the square is centred half an area in front of the camera. With `"entity"` it is centred on that entity, and if the entity is destroyed the square stays where it last was. The square moves in whole shadow pixels, so the edges of things that stand still do not shimmer.
+
+`Lights.setShadowFocus(getter)` replaces the point a `"camera"` sun centres on. The getter returns `{ x, y, z }`, or pass `null` to go back to the camera. The editor uses it so that shadows follow the point the editor camera looks at.
+
+```javascript
+import { SunLight, Lights } from "mage-engine";
+
+const sun = new SunLight({ position: { x: 50, y: 100, z: 50 } });
+
+sun.setShadowFollow("entity", player);
+sun.setShadowArea(36);
+sun.setShadowSoftness(0.3);
+
+// Is this mesh's box still covered by shadows?
+const covered = sun.isInShadowArea(box);
+```
 
 ### Inherited Methods
 
@@ -137,9 +186,9 @@ const sun = new SunLight();
 sun.setCastShadow(true);
 
 // Configure shadow quality
-sun.setShadowMapSize(2048);
-sun.setShadowNearFar(1, 500);
-sun.setShadowBias(-0.001);
+sun.setMapSize(2048);
+sun.setShadowCameraNearFar(1, 500);
+sun.setBias(-0.001);
 ```
 
 ### Day/Night Cycle

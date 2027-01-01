@@ -4,7 +4,16 @@ description: Release notes for Mage Engine, the npm library behind Mage Studio, 
 
 # Changelog
 
-## minor: `v4.3.0` **Latest**
+## minor: `v4.4.0` **Latest**
+
+Sun shadows:
+- `SunLight` shadows can follow the camera or an entity, so they stay sharp across a large level. New options `shadowFollow` (`"camera"`, `"entity"` or `"none"`, or `{ mode, target }`), `shadowArea` (width of the covered square, in units) and `shadowSoftness` (0 to 1)
+- New methods `setShadowFollow`, `getShadowFollow`, `resetShadowFollow`, `setShadowArea`, `getShadowArea`, `setShadowSoftness`, `getShadowSoftness` and `isInShadowArea(box)`, plus `setShadowOutlineVisible` and `isShadowOutlineVisible` to outline the covered square
+- `Lights.setShadowFocus(fn)` sets the point the square is centred on when following the camera, for tools that look from somewhere other than the camera
+- Shadow edges no longer shimmer while the square moves. Suns made without the new options look as before
+- See [SunLight](/engine/advanced/lights/sunlight#following-the-camera)
+
+## minor: `v4.3.0`
 
 Follow camera:
 - The scene camera can follow an entity: `setFollow`, `getFollow`, `isFollowing`, `setFollowTarget`, `stopFollowing` and `getFollowView`
