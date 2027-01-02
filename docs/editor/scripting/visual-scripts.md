@@ -65,6 +65,27 @@ Event nodes trigger the connected logic when a specific event occurs:
 | **Destroy Entity** | Remove an entity from the scene |
 | **Set Data / Get Data** | Store and read arbitrary values on an entity |
 
+#### Get Model Part
+
+**Get Model Part** reaches one named part of a model, such as a chest's lid, the spikes of a trap or a car's wheels, so a script can move, turn, scale, show or hide just that part. Connect a model entity (an **Entity** or **Self** node) to its **entity** input, then wire its **part** output to a node that accepts a part.
+
+**Choosing a part.** Click the **Part** field to open a searchable list of the connected model's parts, indented the way they are nested in the model file. If several parts share a name, the list tells them apart by their parent. When the editor doesn't know the model yet, for example because the entity comes from another node, type the part's name instead. A typed name uses the first part with that name.
+
+Names can differ from the modelling program: in GLTF and FBX files, spaces in a part's name become underscores, so "Chest Lid" is listed as `Chest_Lid`. Pick from the list when you can.
+
+**Nodes that accept a part.** Get Position, Get Rotation, Get Scale, Set Position, Set Rotation, Set Scale, Translate, Set Visible, Go To, Rotate To and Scale To. Other nodes refuse the connection while you draw it, and so do the physics nodes: a part has no physics body of its own.
+
+What to expect:
+
+- Positions and rotations are relative to the part's parent inside the model, not to the level.
+- Only that entity changes. Other copies of the same model keep their parts where they were.
+- A playing animation wins over changes to its bones, so a part of an animated character may snap back while the animation plays.
+- Colliders keep the shape of the whole model. Moving a part doesn't move or reshape the collider.
+
+**Part not found.** If the model has no part with that name, the node shows a **Part not found** warning. The script's card in the entity's **Scripts** inspector shows `Part not found: <name>`, and the browser console logs a warning naming the part and the entity. The rest of the script keeps running; the nodes wired to that part do nothing.
+
+**Example: opening a chest's lid.** Add an **Entity** node for the chest and wire it to **Get Model Part**. Choose `lid` in its **Part** field. Wire the **part** output to the **entity** input of **Rotate To**, set the rotation you want, and run Rotate To from an event such as **Mouse Click**. Only the lid turns; a second chest in the level stays shut.
+
 ### Transform Nodes
 
 | Node | Description |
