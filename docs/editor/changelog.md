@@ -6,6 +6,10 @@ description: What changed in Mage Studio, the browser-based 3D game editor, grou
 
 The editor ships continuously — this changelog groups the highlights by month.
 
+## January 2027
+
+- **Get Model Part node** — a new node in the Entity category of visual coding that picks a named part of a model, such as a chest's lid, so Go To, Rotate To, Scale To, Translate, Set Visible and the position, rotation and scale nodes can move just that part. Choose the part from a list or type its name; a missing part shows **Part not found**. See [Visual Scripts](/editor/scripting/visual-scripts#get-model-part)
+
 ## December 2026
 
 - **Sharp sun shadows** — a sun light's **Shadows** section has **Follow** (**The camera**, **An entity** or **Nothing**), **Area**, **Quality** (**Low**, **Medium**, **High**) and **Softness**, and **Bias**, **Near** and **Far** moved to a closed **Advanced** section. Camera FOV is gone for suns. Selecting a sun outlines the square it covers, and Preview has a new default **Shadows** option, **As published**. New suns follow the camera; suns in existing levels keep their look. Needs engine `v4.4.0`. See [Lights](/editor/inspector/lights#sun-light-directional) and [Game Preview](/editor/scene/preview)
