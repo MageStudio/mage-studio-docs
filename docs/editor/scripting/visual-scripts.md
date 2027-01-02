@@ -73,7 +73,7 @@ Event nodes trigger the connected logic when a specific event occurs:
 
 Names can differ from the modelling program: in GLTF and FBX files, spaces in a part's name become underscores, so "Chest Lid" is listed as `Chest_Lid`. Pick from the list when you can.
 
-**Nodes that accept a part.** Get Position, Get Rotation, Get Scale, Set Position, Set Rotation, Set Scale, Translate, Set Visible, Go To, Rotate To and Scale To. Other nodes refuse the connection while you draw it, and so do the physics nodes: a part has no physics body of its own.
+**Nodes that accept a part.** Get Position, Get Rotation, Get Scale, Set Position, Set Rotation, Set Scale, Translate, Set Visible, Go To, Rotate To and Scale To, plus the Get and Set **By Key** nodes for position, rotation, scale and quaternion (see [Transform Nodes](#transform-nodes)). Nodes not on this list refuse the connection while you draw it, and so do the physics nodes: a part has no physics body of its own.
 
 What to expect:
 
